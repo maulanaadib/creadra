@@ -43,10 +43,14 @@ Update this file whenever the current phase, active feature, or implementation s
 _No feature designed yet. `/selcy-design full` runs upfront-all before implementation; one line per feature lands here on approval._
 
 ## Models
-- build:
-- review:
-- test:
-_Asked once by the orchestrator in Phase A and pinned to exact model IDs before the first delegation (`review:` must differ from `build:`). Blank = not asked yet._
+- build: omniroute/claude-code-v4.1-flash
+- review: omniroute/claude-g5.3-flash
+- test: omniroute/claude-code-v4.1-flash
+_Pinned in orchestrator Phase A (engineer confirmed installed agent config; `review:` ≠ `build:`). Reviewer ID read dynamically from the installed `selcy-reviewer` agent config at review time must match `review:` above._
+
+## Preview
+- Fixed dev preview port: 3000 (LAN: `http://192.168.1.100:3000` once feature 00 builds the app; persisted to orchestrator state after first passing `probe-preview`).
+- Auth surface not built yet — no login required until feature 01; seed credentials land with feature 09 (`SEED_ADMIN_*` in local `.env`).
 
 ## Session Notes
 - `/selcy-sdd` generated the full context bundle + feature specs 00–10 from `docs/prd.md` (engineer-confirmed interview; plan approved). Start with feature 00 in a fresh chat/worker.
