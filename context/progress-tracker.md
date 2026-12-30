@@ -40,7 +40,14 @@ Update this file whenever the current phase, active feature, or implementation s
 - Tracer Bullet slices, tier Beta; milestone-PR branching (`milestone/<slug>` + `feat/<NN>-<slug>`, human merges PR to `main`).
 
 ## Design
-_No feature designed yet. `/selcy-design full` runs upfront-all before implementation; one line per feature lands here on approval._
+01-auth-rbac-foundation — _feature 01 designed, artifacts at `design/01-auth-rbac-foundation.md` + `design/01-auth-rbac-foundation-ref.html`_
+02-agency-config — _feature 02 designed, artifacts at `design/02-agency-config.md` + `design/02-agency-config-ref.html`_
+03-discovery-intake — _feature 03 designed, artifacts at `design/03-discovery-intake.md` + `design/03-discovery-intake-ref.html`_
+04-ai-scope-engine — _feature 04 designed, artifacts at `design/04-ai-scope-engine.md` + `design/04-ai-scope-engine-ref.html`_
+05-proposal-studio-core — _feature 05 designed (static-html-fallback, native), artifacts at `design/05-proposal-studio-core.md` + `design/05-proposal-studio-core-ref.html`_
+06-proposal-interactions — _feature 06 designed (static-html-fallback, native), artifacts at `design/06-proposal-interactions.md` + `design/06-proposal-interactions-ref.html`_
+07-crm-pipeline — _feature 07 designed (static-html-fallback, native), artifacts at `design/07-crm-pipeline.md` + `design/07-crm-pipeline-ref.html`_
+_Designs complete, awaiting engineer approval (orchestrator state: awaiting_design_approval). No implementation before approval._
 
 ## Models
 - build: omniroute/claude-code-v4.1-flash

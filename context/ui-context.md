@@ -44,7 +44,9 @@ Loaded via `next/font/google` (`display: swap`), subset latin. Headings Inter 60
 
 ## Design Reference
 design backend: open-design
+design backend (features 05-07): static-html-fallback — native hand-authored prototypes by the orchestrator, per engineer decision 2026-12-30 (designer provider outage; features 01-04 remain valid open-design artifacts)
 design cadence: upfront-all
+open-design project id: creadra
 All UI features are prototyped via `/selcy-design full` and approved by the engineer (`orch-state.py approve-design`) before any implementation. Artifacts: `design/NN-<slug>.md` + `design/<project>-ref.html` + PNGs (desktop 1360×900, mobile 390×844).
 
 ## Screens

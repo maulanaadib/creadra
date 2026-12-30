@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creadra — 07 · Pipeline CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--background:#ffffff;--foreground:#171717;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--primary:#4f46e5;--primary-foreground:#ffffff;--accent:#eef2ff;--border:#e4e4e7;--input:#e4e4e7;--destructive:#dc2626;--success:#16a34a;--warning:#d97706;--ring:#4f46e5;--r-button:6px;--r-card:8px;--r-modal:12px;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.screen-tag{display:block;font-size:12px;font-weight:600;color:var(--muted-foreground);letter-spacing:.04em;margin:0 auto 10px;text-align:center}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-hot{background:var(--muted);color:var(--destructive)}
+.b-warm{background:var(--muted);color:var(--warning)}
+.b-cold{background:var(--muted);color:var(--muted-foreground)}
+.b-won{background:var(--accent);color:var(--primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:var(--r-button);border:1px solid transparent;font-size:14px;font-weight:600;cursor:pointer}
+.btn-pri{background:var(--primary);color:var(--primary-foreground)}
+.btn-line{background:var(--card);border-color:var(--border)}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--muted);padding:18px 14px;display:flex;flex-direction:column;gap:2px}
+.side .logo{display:flex;align-items:center;gap:9px;font-weight:700;padding:4px 8px 16px}
+.mark{width:30px;height:30px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-weight:700}
+.side .it{padding:8px 10px;border-radius:6px;color:var(--muted-foreground);font-weight:500;font-size:14px}
+.side .it.on{background:var(--card);color:var(--foreground);font-weight:600}
+.side .me{margin-top:auto;padding:12px 8px 2px;border-top:1px solid var(--border);font-size:13px}
+.side .me b{display:block;font-size:14px}
+.main{padding:22px 26px 44px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.top h1{font-size:22px;letter-spacing:-.01em}
+.top .sub{color:var(--muted-foreground);font-size:14px;margin-top:3px}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-button);overflow:hidden}
+.seg span{padding:8px 14px;font-size:14px;font-weight:600;color:var(--muted-foreground);cursor:pointer}
+.seg span.on{background:var(--primary);color:var(--primary-foreground)}
+.search{border:1px solid var(--input);border-radius:var(--r-button);padding:9px 12px;font-size:14px;min-width:210px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;margin-top:20px;overflow-x:auto;padding-bottom:8px}
+.col{background:var(--muted);border-radius:var(--r-card);padding:12px;min-height:230px}
+.col h3{font-size:13px;font-weight:700;display:flex;justify-content:space-between;padding:2px 4px 10px}
+.col h3 .n{color:var(--muted-foreground);font-weight:600}
+.lcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:12px 13px;margin-bottom:10px;cursor:grab}
+.lcard .nm{font-weight:600;font-size:14px;line-height:1.35}
+.lcard .co{color:var(--muted-foreground);font-size:13px;margin:2px 0 8px}
+.lcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.lcard .val{font-size:13px;font-weight:600}
+.lcard .upd{color:var(--muted-foreground);font-size:12px;margin-top:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:9999px;background:var(--destructive);margin-left:6px;vertical-align:1px}
+.tablebox{border:1px solid var(--border);border-radius:var(--r-card);margin-top:22px;overflow:hidden}
+.tablebox table{width:100%;border-collapse:collapse;font-size:14px}
+.tablebox th{text-align:left;font-size:12px;color:var(--muted-foreground);font-weight:600;padding:10px 14px;background:var(--muted);border-bottom:1px solid var(--border)}
+.tablebox td{padding:11px 14px;border-bottom:1px solid var(--border)}
+.tablebox tr:last-child td{border-bottom:none}
+.tablebox td.r,.tablebox th.r{text-align:right}
+.detail{border:1px solid var(--border);border-radius:var(--r-card);margin-top:26px;padding:22px 24px}
+.detail h2{font-size:19px}
+.detail .dsub{color:var(--muted-foreground);font-size:14px;margin:3px 0 18px}
+.det-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px}
+.score-row{display:grid;grid-template-columns:170px 1fr 86px;gap:12px;align-items:center;font-size:13px;padding:6px 0}
+.track{height:9px;border-radius:6px;background:var(--muted)}
+.fill{height:9px;border-radius:6px;background:var(--primary)}
+.fill.warn{background:var(--warning)}
+.score-row .pts{text-align:right;font-weight:600}
+.tl{border-left:2px solid var(--border);margin-left:8px;padding-left:20px}
+.tl li{position:relative;padding:0 0 14px;font-size:14px}
+.tl li::before{content:"";position:absolute;left:-27px;top:5px;width:10px;height:10px;border-radius:9999px;background:var(--primary)}
+.tl .ev{font-weight:600}
+.tl .tm{color:var(--muted-foreground);font-size:12px;margin-left:8px}
+.det-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side{flex-direction:row;align-items:center;overflow-x:auto}.side .me{margin:0 0 0 auto;border:none}.det-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.main{padding:16px 14px 36px}.search{flex:1}.score-row{grid-template-columns:118px 1fr 66px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="side">
+    <div class="logo"><span class="mark">C</span>Creadib</div>
+    <div class="it on">Leads</div><div class="it">Proposal</div><div class="it">Katalog Layanan</div><div class="it">Pengaturan</div>
+    <div class="me"><b>Nadia Rahma</b>ADMIN · ID | EN</div>
+  </div>
+  <div class="main">
+    <p class="screen-tag" style="text-align:left">LAYAR DASBOR · /dashboard/leads — KANBAN + TABEL</p>
+    <div class="top">
+      <div><h1>Pipeline Leads</h1><p class="sub">Skor 0–100 · HOT ≥75 · WARM 45–74 · COLD &lt;45 · seret kartu atau pakai pemilih tahap (aksesibel keyboard)</p></div>
+      <div class="controls">
+        <input class="search" type="text" placeholder="Cari nama, email, perusahaan…" aria-label="Cari lead">
+        <div class="seg"><span class="on">Kanban</span><span>Tabel</span></div>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="col"><h3>Lead Baru <span class="n">3</span></h3>
+        <div class="lcard"><div class="nm">Bimo Aditama</div><div class="co">Klinik Gigi Sejahtera</div><span class="badge b-warm">WARM · 62</span><div class="row"><span class="val mono">Rp 210 jt</span></div><div class="upd">Baru · 2 jam lalu</div></div>
+        <div class="lcard"><div class="nm">Sinta Maharani</div><div class="co">Resto Dapur Ummi</div><span class="badge b-cold">COLD · 38</span><div class="row"><span class="val mono">Rp 85 jt</span></div><div class="upd">Baru · kemarin</div></div>
+        <div class="lcard"><div class="nm">Fajar Nugroho</div><div class="co">Logistik ArusKargo</div><span class="badge b-warm">WARM · 55</span><div class="row"><span class="val mono">Rp 340 jt</span></div><div class="upd">Baru · kemarin</div></div>
+      </div>
+      <div class="col"><h3>Ter-scope <span class="n">2</span></h3>
+        <div class="lcard"><div class="nm">Dewi Lestari</div><div class="co">Traveloka Lokal — Tur Nusantara</div><span class="badge b-hot">HOT · 81</span><div class="row"><span class="val mono">Rp 520 jt</span></div><div class="upd">Proposal draf v1 dibuat</div></div>
+        <div class="lcard"><div class="nm">Andika Putra</div><div class="co">Bengkel Mobil Primajasa</div><span class="badge b-cold">COLD · 44</span><div class="row"><span class="val mono">Rp 120 jt</span></div><div class="upd">Menunggu scope AI</div></div>
+      </div>
+      <div class="col"><h3>Proposal Terkirim <span class="n">2</span></h3>
+        <div class="lcard"><div class="nm">Rani Prasetyo<span class="dot" title="Komentar belum dibalas"></span></div><div class="co">PT Sehat Digital Nusantara</div><span class="badge b-hot">HOT · 88</span><div class="row"><span class="val mono">Rp 370 jt</span></div><div class="upd">Dibuka 4× · PDF 1×</div></div>
+        <div class="lcard"><div class="nm">Hendra Wijaya</div><div class="co">PPK-19 Kontraktor</div><span class="badge b-warm">WARM · 67</span><div class="row"><span class="val mono">Rp 265 jt</span></div><div class="upd">Terbit 3 hari lalu</div></div>
+      </div>
+      <div class="col"><h3>Negosiasi <span class="n">1</span></h3>
+        <div class="lcard"><div class="nm">Laras Anggraini</div><div class="co">SaaS InvoiceKita</div><span class="badge b-hot">HOT · 79</span><div class="row"><span class="val mono">Rp 410 jt</span></div><div class="upd">1 komentar terbuka</div></div>
+      </div>
+      <div class="col"><h3>Won / Lost <span class="n">1</span></h3>
+        <div class="lcard"><div class="nm">Tomas Berger</div><div class="co">Hotel Melati Group</div><span class="badge b-won">WON · 92</span><div class="row"><span class="val mono">Rp 455 jt</span></div><div class="upd">Disetujui 12 Des · webhook terkirim</div></div>
+      </div>
+    </div>
+
+    <div class="tablebox"><table>
+      <thead><tr><th>Lead</th><th>Tahap</th><th>Temperatur</th><th class="r">Skor</th><th class="r">Nilai estimasi</th><th>Terakhir aktif</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rani Prasetyo</strong> — PT Sehat Digital</td><td>Proposal Terkirim</td><td><span class="badge b-hot">HOT</span></td><td class="r mono">88</td><td class="r mono">Rp 370.185.000</td><td>30 Des, 10.03</td></tr>
+        <tr><td><strong>Dewi Lestari</strong> — Tur Nusantara</td><td>Ter-scope</td><td><span class="badge b-hot">HOT</span></td><td class="r mono">81</td><td class="r mono">Rp 520.000.000</td><td>29 Des, 16.40</td></tr>
+        <tr><td><strong>Sinta Maharani</strong> — Resto Dapur Ummi</td><td>Lead Baru</td><td><span class="badge b-cold">COLD</span></td><td class="r mono">38</td><td class="r mono">Rp 85.000.000</td><td>28 Des, 11.05</td></tr>
+      </tbody></table></div>
+
+    <div class="detail">
+      <p class="screen-tag" style="text-align:left">LAYAR DASBOR · /dashboard/leads/[id]</p>
+      <h2>Rani Prasetyo — PT Sehat Digital Nusantara <span class="badge b-hot">HOT · 88</span></h2>
+      <p class="dsub">rani@sehatdigital.id · Proposal <span class="mono">CRD-2026-014</span> v2 · PIC: Nadia Rahma · Nilai <span class="mono">Rp 370.185.000</span></p>
+      <div class="det-grid">
+        <div>
+          <h3 style="font-size:15px;margin-bottom:8px">Rincian skor kualifikasi</h3>
+          <div class="score-row"><span>Kecocokan budget</span><div class="track"><div class="fill" style="width:86%"></div></div><span class="pts mono">30/35</span></div>
+          <div class="score-row"><span>Kelengkapan konteks</span><div class="track"><div class="fill" style="width:88%"></div></div><span class="pts mono">22/25</span></div>
+          <div class="score-row"><span>Realisme timeline</span><div class="track"><div class="fill warn" style="width:67%"></div></div><span class="pts mono">10/15</span></div>
+          <div class="score-row"><span>Sinyal keterlibatan</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="pts mono">25/25</span></div>
+          <div class="det-actions">
+            <button class="btn btn-pri" type="button">Buka Proposal</button>
+            <button class="btn btn-line" type="button">Pindah ke Negosiasi</button>
+            <button class="btn btn-line" type="button">Tandai Lost</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:15px;margin-bottom:12px">Aktivitas terakhir</h3>
+          <ul class="tl">
+            <li><span class="ev">Komentar baru</span><span class="tm">30 Des 10.03</span><br>Bagian Investasi — “Uang muka 40% … bisakah 30%?”</li>
+            <li><span class="ev">Proposal dibuka</span><span class="tm">30 Des 09.12</span><br>Ke-4 kalinya dari tautan publik</li>
+            <li><span class="ev">PDF diunduh</span><span class="tm">29 Des 15.48</span><br>CRD-2026-014-v2.pdf</li>
+            <li><span class="ev">Skor naik 71 → 88</span><span class="tm">29 Des 15.48</span><br>Keterlibatan: buka + unduh PDF</li>
+            <li><span class="ev">Intake selesai</span><span class="tm">29 Des 14.02</span><br>Lead dibuat · tahap Lead Baru</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creadra — 01 · Fondasi Auth & RBAC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Creadra · 01 · Auth & RBAC foundation — visual contract
+   tokens satu-satunya yang dipakai di seluruh berkas ini
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #eef2ff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --ring: #4f46e5;
+
+  --r-button: 6px;
+  --r-badge: 6px;
+  --r-card: 8px;
+  --r-modal: 12px;
+  --r-chip: 9999px;
+
+  --sidebar-w: 240px;
+  --topbar-h: 56px;
+
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--accent); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-button);
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ===== Bingkai dokumen: dua layar ditumpuk vertikal ===== */
+.doc { display: flex; flex-direction: column; gap: 32px; padding: 32px 24px 48px; }
+.screen { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.caption-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.caption-bar .caption-route { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
+
+.stage-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+/* ============================================================
+   SCREEN A — /login (publik)
+   ============================================================ */
+.login-stage {
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  background: var(--background);
+}
+.login-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: 40px 36px 28px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.locale-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  background: var(--muted);
+}
+.locale-btn {
+  border: 0;
+  background: transparent;
+  border-radius: var(--r-chip);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: background-color 140ms ease-out, color 140ms ease-out;
+}
+.locale-btn:hover { color: var(--foreground); }
+.locale-btn[aria-pressed="true"] { background: var(--card); color: var(--primary); box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 8%, transparent); }
+
+.brand-block { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  color: var(--primary);
+  flex: none;
+}
+.brand-mark svg { width: 20px; height: 20px; }
+.brand-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+.brand-product { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+
+.login-card h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.login-sub { color: var(--muted-foreground); font-size: 14px; margin-bottom: 22px; }
+
+/* Ringkasan validasi (keadaan gagal terjemai) */
+.validation-summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid color-mix(in srgb, var(--destructive) 35%, var(--border));
+  background: color-mix(in srgb, var(--destructive) 8%, var(--card));
+  border-radius: var(--r-badge);
+  padding: 9px 11px;
+  margin-bottom: 18px;
+}
+.validation-summary svg { flex: none; width: 16px; height: 16px; color: var(--destructive); margin-top: 1px; }
+.validation-summary p { font-size: 13px; line-height: 1.45; color: var(--destructive); }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-field > label { font-size: 13px; font-weight: 600; color: var(--foreground); }
+.field-hint { font-size: 12px; color: var(--muted-foreground); }
+.field-input {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: var(--r-button);
+  padding: 9px 12px;
+  font-size: 14.5px;
+  color: var(--foreground);
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.field-input::placeholder { color: var(--muted-foreground); }
+.field-input:hover { border-color: color-mix(in srgb, var(--foreground) 22%, var(--input)); }
+.field-input:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent);
+  outline: none;
+}
+.input-wrap { position: relative; display: flex; }
+.input-wrap .field-input { padding-right: 40px; }
+.eye-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--r-button);
+  background: transparent;
+  color: var(--muted-foreground);
+}
+.eye-toggle:hover { color: var(--foreground); background: var(--muted); }
+.eye-toggle svg { width: 17px; height: 17px; }
+
+.form-field.has-error .field-input { border-color: var(--destructive); }
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--destructive);
+}
+.field-error svg { width: 14px; height: 14px; flex: none; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-button);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  white-space: nowrap;
+  transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--foreground)); }
+.btn-secondary { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.btn-secondary:hover { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 20%, var(--border)); }
+.btn-ghost { background: transparent; color: var(--muted-foreground); }
+.btn-ghost:hover { background: var(--muted); color: var(--foreground); }
+.btn-block { width: 100%; }
+.btn-sm { padding: 7px 12px; font-size: 13px; }
+
+.login-foot {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+/* ============================================================
+   SCREEN B — /dashboard (terautentikasi)
+   ============================================================ */
+.dash-frame { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 640px; }
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
+  gap: 22px;
+}
+.workspace { display: flex; align-items: center; gap: 10px; padding: 0 4px 16px; border-bottom: 1px solid var(--border); }
+.workspace-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  color: var(--primary);
+  flex: none;
+}
+.workspace-mark svg { width: 19px; height: 19px; }
+.workspace-meta { min-width: 0; }
+.workspace-name { display: block; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.workspace-tag { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; color: var(--muted-foreground); }
+.workspace-tag .pulse { width: 6px; height: 6px; border-radius: var(--r-chip); background: var(--success); flex: none; }
+
+.nav-label {
+  padding: 0 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.nav-list { display: flex; flex-direction: column; gap: 3px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--r-button);
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-align: left;
+  transition: background-color 140ms ease-out;
+}
+.nav-item svg { width: 17px; height: 17px; flex: none; color: var(--muted-foreground); }
+.nav-item:hover { background: var(--muted); }
+.nav-item[aria-current="page"] { background: var(--accent); color: var(--primary); font-weight: 600; }
+.nav-item[aria-current="page"] svg { color: var(--primary); }
+.nav-item .count { margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--muted-foreground); }
+.sidebar-foot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted-foreground); }
+.sidebar-foot strong { display: block; font-size: 12px; font-weight: 600; color: var(--foreground); letter-spacing: 0.02em; }
+.sidebar-foot .mono { font-size: 11px; }
+
+.dash-main { display: flex; flex-direction: column; min-width: 0; background: var(--background); }
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--topbar-h);
+  flex: none;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.topbar h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.topbar-spacer { flex: 1 1 auto; }
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  padding: 4px 12px 4px 5px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-chip);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: none;
+}
+.user-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; }
+.user-org { font-size: 11px; color: var(--muted-foreground); }
+.role-badge {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-chip);
+  background: var(--accent);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  flex: none;
+}
+
+.content { padding: 26px 22px 30px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* Kartu sambutan */
+.welcome {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.welcome-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  color: var(--primary);
+  flex: none;
+}
+.welcome-icon svg { width: 21px; height: 21px; }
+.welcome-copy { flex: 1 1 320px; min-width: 0; }
+.welcome h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 5px; }
+.welcome p { font-size: 14px; color: var(--muted-foreground); max-width: 62ch; }
+.flow-mini { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.flow-mini span { font-size: 12px; font-weight: 600; color: var(--foreground); }
+.flow-mini .sep { color: var(--muted-foreground); font-weight: 400; }
+
+/* Strip alur 3 langkah */
+.flow-strip {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  padding: 20px 22px;
+}
+.flow-strip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.flow-strip-head h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.005em; }
+.flow-strip-head p { font-size: 12.5px; color: var(--muted-foreground); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.step {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--background);
+  padding: 14px 14px 13px;
+}
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -11px;
+  top: 26px;
+  width: 8px;
+  height: 1px;
+  background: var(--border);
+}
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-chip);
+  background: var(--accent);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.step h4 { font-size: 13.5px; font-weight: 700; letter-spacing: -0.005em; margin-bottom: 3px; }
+.step p { font-size: 12.5px; color: var(--muted-foreground); line-height: 1.45; }
+.step-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; font-size: 11.5px; color: var(--muted-foreground); }
+.step-status .dot { width: 6px; height: 6px; border-radius: var(--r-chip); background: var(--success); flex: none; }
+
+/* Empty state */
+.empty-card {
+  border: 1px dashed color-mix(in srgb, var(--foreground) 16%, var(--border));
+  border-radius: var(--r-card);
+  background: var(--card);
+  padding: 30px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-card);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  flex: none;
+}
+.empty-icon svg { width: 22px; height: 22px; }
+.empty-copy { flex: 1 1 260px; min-width: 0; }
+.empty-copy h3 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+.empty-copy p { font-size: 13.5px; color: var(--muted-foreground); }
+
+/* Primitives dasbor */
+.primitives {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  padding: 20px 22px;
+}
+.primitives-head { margin-bottom: 16px; }
+.primitives-head h3 { font-size: 14px; font-weight: 700; letter-spacing: -0.005em; }
+.primitives-head p { font-size: 12.5px; color: var(--muted-foreground); }
+.prim-group { display: flex; flex-direction: column; gap: 8px; }
+.prim-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.prim-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.prim-input { width: min(260px, 100%); }
+.prim-input .field-input.is-focused {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent);
+}
+
+/* Chips & badge bertekstur */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-chip);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.chip .dot { width: 6px; height: 6px; border-radius: var(--r-chip); flex: none; }
+.chip-hot { color: var(--destructive); background: color-mix(in srgb, var(--destructive) 10%, var(--card)); border-color: color-mix(in srgb, var(--destructive) 28%, var(--card)); }
+.chip-hot .dot { background: var(--destructive); }
+.chip-warm { color: var(--warning); background: color-mix(in srgb, var(--warning) 12%, var(--card)); border-color: color-mix(in srgb, var(--warning) 30%, var(--card)); }
+.chip-warm .dot { background: var(--warning); }
+.chip-cold { color: var(--muted-foreground); background: var(--muted); border-color: var(--border); }
+.chip-cold .dot { background: var(--muted-foreground); }
+.chip-accent { color: var(--primary); background: var(--accent); border-color: color-mix(in srgb, var(--primary) 26%, var(--card)); }
+.chip-accent .dot { background: var(--primary); }
+
+/* Toast lokal (pengganti dialog) */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--foreground);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--foreground) 12%, transparent);
+  animation: toast-in 200ms ease-out;
+}
+.toast svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+.toast.is-out { animation: toast-out 160ms ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 1024px) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .step:not(:last-child)::after { display: none; }
+}
+@media (max-width: 860px) {
+  .dash-frame { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .workspace { padding: 0 8px 0 4px; border-bottom: 0; border-right: 1px solid var(--border); }
+  .sidebar-nav { flex: 1 1 auto; }
+  .nav-list { flex-direction: row; }
+  .nav-item { width: auto; }
+  .sidebar-foot { margin-top: 0; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid var(--border); margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .doc { padding: 20px 14px 36px; gap: 24px; }
+  .content { padding: 20px 16px 26px; }
+  .topbar { padding: 0 14px; gap: 10px; }
+  .user-chip { padding-right: 9px; }
+  .user-meta { display: none; }
+  .login-card { padding: 34px 20px 22px; }
+  .login-stage { padding: 28px 14px; }
+}
+@media (max-width: 390px) {
+  body { font-size: 15px; }
+  .doc { padding: 14px 10px 30px; }
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 12px; }
+  .topbar h2 { width: 100%; }
+  .topbar .locale-pill { order: 3; }
+  .user-chip { order: 4; }
+  .btn-logout { order: 5; margin-left: auto; }
+  .welcome, .flow-strip, .primitives, .empty-card { padding: 16px 14px; }
+  .steps { gap: 10px; }
+  .sidebar { gap: 10px; padding: 10px; }
+  .workspace-tag { display: none; }
+  .sidebar-foot { display: none; }
+  .locale-pill { position: static; align-self: flex-end; margin-bottom: 10px; }
+  .btn { padding: 9px 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- ============================================================
+       SCREEN A — /login
+       ============================================================ -->
+  <section class="screen" id="screen-login" aria-labelledby="caption-login">
+    <div class="caption-bar">
+      <span id="caption-login">01 · Login</span>
+      <span class="caption-route">/login · publik</span>
+    </div>
+
+    <div class="stage-frame">
+      <div class="login-stage">
+        <div class="login-card">
+          <div class="locale-pill" role="group" aria-label="Pilih bahasa antarmuka">
+            <button class="locale-btn" type="button" data-locale="id" aria-pressed="true">ID</button>
+            <button class="locale-btn" type="button" data-locale="en" aria-pressed="false">EN</button>
+          </div>
+
+          <div class="brand-block">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+              </svg>
+            </span>
+            <span class="brand-meta">
+              <span class="brand-name">Creadib</span>
+              <span class="brand-product">Creadra</span>
+            </span>
+          </div>
+
+          <h1 data-i18n="loginTitle">Masuk ke dasbor</h1>
+          <p class="login-sub" data-i18n="loginSub">Gunakan akun agensi yang terdaftar untuk melanjutkan.</p>
+
+          <!-- Ringkasan validasi: terjemai keadaan gagal -->
+          <div class="validation-summary" id="login-summary" role="alert">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/>
+            </svg>
+            <p data-i18n="loginSummary">Masuk gagal — perikkan kembali data di bawah ini.</p>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-field">
+              <label for="login-email">Email</label>
+              <input class="field-input" id="login-email" name="email" type="email"
+                     value="rani@ptnusantarasehat.id"
+                     autocomplete="username"
+                     aria-describedby="login-summary">
+              <span class="field-hint" data-i18n="emailHint">Alamat email yang dipakai saat akun dibuat.</span>
+            </div>
+
+            <div class="form-field has-error" id="password-field">
+              <label for="login-password">Kata sandi</label>
+              <span class="input-wrap">
+                <input class="field-input" id="login-password" name="password" type="password"
+                       value="nusantara-2026"
+                       autocomplete="current-password"
+                       aria-describedby="login-error">
+                <button class="eye-toggle" type="button" id="toggle-password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/>
+                  </svg>
+                </button>
+              </span>
+              <span class="field-error" id="login-error" role="alert">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/>
+                </svg>
+                <span data-i18n="loginError">Email atau kata sandi salah.</span>
+              </span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" data-i18n="loginCta">Masuk ke dasbor</button>
+          </form>
+
+          <p class="login-foot" data-i18n="loginFoot">Butuh akses? Hubungi admin agensi Anda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN B — /dashboard
+       ============================================================ -->
+  <section class="screen" id="screen-dashboard" aria-labelledby="caption-dashboard">
+    <div class="caption-bar">
+      <span id="caption-dashboard">01 · Dashboard shell</span>
+      <span class="caption-route">/dashboard · terautentikasi</span>
+    </div>
+
+    <div class="stage-frame">
+      <div class="dash-frame">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Ruang kerja">
+          <div class="workspace">
+            <span class="workspace-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+              </svg>
+            </span>
+            <span class="workspace-meta">
+              <span class="workspace-name">Creadib</span>
+              <span class="workspace-tag"><span class="pulse" aria-hidden="true"></span><span data-i18n="wsTag">Ruang kerja aktif</span></span>
+            </span>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Navigasi utama">
+            <div class="nav-label" data-i18n="navLabel">Dasbor</div>
+            <ul class="nav-list">
+              <li>
+                <button class="nav-item" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/>
+                    <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+                  </svg>
+                  <span data-i18n="navDasbor">Dasbor</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="sidebar-foot">
+            <strong data-i18n="orgLabel">Organisasi</strong>
+            <span class="mono">PT Nusantara Sehat</span>
+          </div>
+        </aside>
+
+        <!-- Kolom utama -->
+        <div class="dash-main">
+          <header class="topbar">
+            <h2 data-i18n="pageTitle">Dasbor</h2>
+            <span class="topbar-spacer"></span>
+
+            <div class="locale-pill" role="group" aria-label="Pilih bahasa antarmuka">
+              <button class="locale-btn" type="button" data-locale="id" aria-pressed="true">ID</button>
+              <button class="locale-btn" type="button" data-locale="en" aria-pressed="false">EN</button>
+            </div>
+
+            <div class="user-chip">
+              <span class="avatar" aria-hidden="true">RD</span>
+              <span class="user-meta">
+                <span class="user-name">Rani Dewanti</span>
+                <span class="user-org">PT Nusantara Sehat</span>
+              </span>
+              <span class="role-badge">OWNER</span>
+            </div>
+
+            <button class="btn btn-ghost btn-sm btn-logout" type="button" id="logout-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>
+              </svg>
+              <span data-i18n="logout">Keluar</span>
+            </button>
+          </header>
+
+          <main class="content">
+
+            <!-- Kartu sambutan -->
+            <article class="welcome">
+              <span class="welcome-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/>
+                </svg>
+              </span>
+              <div class="welcome-copy">
+                <h3 data-i18n="welcomeTitle">Selamat datang di Creadra</h3>
+                <p data-i18n="welcomeCopy">Satu alur kendali penuh: intake terpandu, penyusunan lingkup dengan AI, proposal interaktif, hingga persetujuan akhir klien.</p>
+                <div class="flow-mini" aria-hidden="true">
+                  <span data-i18n="miniIntake">Intake</span><span class="sep">→</span>
+                  <span data-i18n="miniLingkup">Lingkup AI</span><span class="sep">→</span>
+                  <span data-i18n="miniProposal">Proposal interaktif</span><span class="sep">→</span>
+                  <span data-i18n="miniPersetujuan">Persetujuan</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Strip alur 3 langkah -->
+            <section class="flow-strip" aria-labelledby="flow-title">
+              <div class="flow-strip-head">
+                <h3 id="flow-title" data-i18n="flowTitle">Alur fitur 01</h3>
+                <p data-i18n="flowSub">Tiga langkah dari prospek hingga proposal disetujui</p>
+              </div>
+              <ol class="steps">
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <h4 data-i18n="step1Title">Intake</h4>
+                  <p data-i18n="step1Copy">Klien mengisi brief terpandu lewat tautan; data masuk otomatis ke ruang kerja.</p>
+                  <span class="step-status"><span class="dot" aria-hidden="true"></span><span data-i18n="step1Status">Sudah aktif</span></span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <h4 data-i18n="step2Title">Proposal</h4>
+                  <p data-i18n="step2Copy">Lingkup disusun dari template agensi, harga dihitung otomatis sesuai tarif per peran.</p>
+                  <span class="step-status"><span class="dot" aria-hidden="true"></span><span data-i18n="step2Status">Sudah aktif</span></span>
+                </li>
+                <li class="step">
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <h4 data-i18n="step3Title">Persetujuan</h4>
+                  <p data-i18n="step3Copy">Klien meninjau, menandai bagian, dan menyetujui proposal di satu halaman interaktif.</p>
+                  <span class="step-status"><span class="dot" style="background: var(--warning);" aria-hidden="true"></span><span data-i18n="step3Status">Tahap akhir</span></span>
+                </li>
+              </ol>
+            </section>
+
+            <!-- Empty state area lead -->
+            <section class="empty-card" aria-labelledby="empty-title">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.5h13l3.5 6.5-3.5 6.5h-13L2 12l3.5-6.5z"/>
+                </svg>
+              </span>
+              <div class="empty-copy">
+                <h3 id="empty-title" data-i18n="emptyTitle">Belum ada lead masuk</h3>
+                <p data-i18n="emptyCopy">Bagikan tautan intake untuk mulai menerima prospek.</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" type="button" id="share-intake">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <path d="M8.6 13.5l6.8 4"/><path d="M15.4 6.5l-6.8 4"/>
+                </svg>
+                <span data-i18n="emptyCta">Bagikan tautan intake</span>
+              </button>
+            </section>
+
+            <!-- Primitives dasbor -->
+            <section class="primitives" aria-labelledby="prim-title">
+              <div class="primitives-head">
+                <h3 id="prim-title" data-i18n="primTitle">Primitives dasbor</h3>
+                <p data-i18n="primSub">Token bersama untuk semua layar Creadra</p>
+              </div>
+
+              <div class="steps" style="grid-template-columns: minmax(0, 1fr); gap: 18px;">
+                <div class="prim-group">
+                  <span class="prim-label" data-i18n="primBtn">Tombol</span>
+                  <div class="prim-row">
+                    <button class="btn btn-primary" type="button" id="create-proposal">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                      <span data-i18n="primCreate">Buat proposal</span>
+                    </button>
+                    <button class="btn btn-secondary" type="button" data-i18n="primSave">Simpan draf</button>
+                    <button class="btn btn-ghost" type="button" data-i18n="primCancel">Batal</button>
+                  </div>
+                </div>
+
+                <div class="prim-group">
+                  <span class="prim-label" data-i18n="primField">Input fokus</span>
+                  <div class="prim-row">
+                    <span class="prim-input">
+                      <label class="visually-hidden" for="prim-search" data-i18n="primSearchLabel">Cari lead atau proposal</label>
+                      <input class="field-input is-focused" id="prim-search" type="text" placeholder="Cari lead atau proposal…">
+                    </span>
+                  </div>
+                </div>
+
+                <div class="prim-group">
+                  <span class="prim-label" data-i18n="primChips">Status lead</span>
+                  <div class="prim-row">
+                    <span class="chip chip-hot"><span class="dot" aria-hidden="true"></span>HOT</span>
+                    <span class="chip chip-warm"><span class="dot" aria-hidden="true"></span>WARM</span>
+                    <span class="chip chip-cold"><span class="dot" aria-hidden="true"></span>COLD</span>
+                    <span class="chip chip-accent"><span class="dot" aria-hidden="true"></span>DITINJAU</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast-host" aria-live="polite" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var host = document.getElementById("toast-host");
+
+  function showToast(message) {
+    var stale = host.querySelector(".toast");
+    if (stale) stale.remove();
+    var el = document.createElement("div");
+    el.className = "toast";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M20 6L9 17l-5-5");
+    svg.appendChild(path);
+    var text = document.createElement("span");
+    text.textContent = message;
+    el.appendChild(svg);
+    el.appendChild(text);
+    host.appendChild(el);
+    window.setTimeout(function () {
+      el.classList.add("is-out");
+      window.setTimeout(function () { el.remove(); }, 180);
+    }, 2600);
+  }
+
+  /* ===== Navigasi internal antar dua layar yang ditumpuk ===== */
+  var screenLogin = document.getElementById("screen-login");
+  var screenDashboard = document.getElementById("screen-dashboard");
+
+  document.getElementById("login-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    screenDashboard.scrollIntoView({ behavior: "smooth", block: "start" });
+    var title = screenDashboard.querySelector(".topbar h2");
+    if (title) { title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", function () {
+    screenLogin.scrollIntoView({ behavior: "smooth", block: "start" });
+    showToast(DICT[locale].toastOut);
+  });
+
+  document.getElementById("create-proposal").addEventListener("click", function () {
+    showToast(DICT[locale].toastCreate);
+  });
+
+  document.getElementById("share-intake").addEventListener("click", function () {
+    showToast(DICT[locale].toastShare);
+  });
+
+  document.getElementById("prim-search").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); showToast(DICT[locale].toastSearch); }
+  });
+
+  /* ===== Tampilkan / sembunyikan kata sandi ===== */
+  var passwordInput = document.getElementById("login-password");
+  var eyeToggle = document.getElementById("toggle-password");
+  eyeToggle.addEventListener("click", function () {
+    var show = passwordInput.type !== "text";
+    passwordInput.type = show ? "text" : "password";
+    eyeToggle.setAttribute("aria-pressed", String(show));
+    eyeToggle.setAttribute("aria-label", show ? "Sembunyikan kata sandi" : "Tampilkan kata sandi");
+  });
+
+  /* ===== State semantik untuk peran pengguna ===== */
+  var roleBadge = document.querySelector(".role-badge");
+  if (roleBadge) { roleBadge.setAttribute("title", "Peran pemilik ruang kerja"); }
+
+  /* ===== Toggle bahasa ID / EN (dua pill sinkron) ===== */
+  var DICT = {
+    id: {
+      loginTitle: "Masuk ke dasbor",
+      loginSub: "Gunakan akun agensi yang terdaftar untuk melanjutkan.",
+      loginSummary: "Masuk gagal — perikkan kembali data di bawah ini.",
+      emailHint: "Alamat email yang dipakai saat akun dibuat.",
+      loginError: "Email atau kata sandi salah.",
+      loginCta: "Masuk ke dasbor",
+      loginFoot: "Butuh akses? Hubungi admin agensi Anda.",
+      wsTag: "Ruang kerja aktif",
+      navLabel: "Dasbor",
+      navDasbor: "Dasbor",
+      pageTitle: "Dasbor",
+      logout: "Keluar",
+      orgLabel: "Organisasi",
+      welcomeTitle: "Selamat datang di Creadra",
+      welcomeCopy: "Satu alur kendali penuh: intake terpandu, penyusunan lingkup dengan AI, proposal interaktif, hingga persetujuan akhir klien.",
+      miniIntake: "Intake",
+      miniLingkup: "Lingkup AI",
+      miniProposal: "Proposal interaktif",
+      miniPersetujuan: "Persetujuan",
+      flowTitle: "Alur fitur 01",
+      flowSub: "Tiga langkah dari prospek hingga proposal disetujui",
+      step1Title: "Intake",
+      step1Copy: "Klien mengisi brief terpandu lewat tautan; data masuk otomatis ke ruang kerja.",
+      step1Status: "Sudah aktif",
+      step2Title: "Proposal",
+      step2Copy: "Lingkup disusun dari template agensi, harga dihitung otomatis sesuai tarif per peran.",
+      step2Status: "Sudah aktif",
+      step3Title: "Persetujuan",
+      step3Copy: "Klien meninjau, menandai bagian, dan menyetujui proposal di satu halaman interaktif.",
+      step3Status: "Tahap akhir",
+      emptyTitle: "Belum ada lead masuk",
+      emptyCopy: "Bagikan tautan intake untuk mulai menerima prospek.",
+      emptyCta: "Bagikan tautan intake",
+      primTitle: "Primitives dasbor",
+      primSub: "Token bersama untuk semua layar Creadra",
+      primBtn: "Tombol",
+      primCreate: "Buat proposal",
+      primSave: "Simpan draf",
+      primCancel: "Batal",
+      primField: "Input fokus",
+      primChips: "Status lead",
+      primSearchLabel: "Cari lead atau proposal",
+      toastOut: "Anda keluar dari dasbor Creadra",
+      toastCreate: "Membuka editor proposal baru",
+      toastShare: "Tautan intake disalin ke papan klip",
+      toastSearch: "Mencari di seluruh ruang kerja"
+    },
+    en: {
+      loginTitle: "Sign in to the dashboard",
+      loginSub: "Use your registered agency account to continue.",
+      loginSummary: "Sign-in failed — please check the details below.",
+      emailHint: "The email address used when the account was created.",
+      loginError: "Email or password is incorrect.",
+      loginCta: "Sign in to the dashboard",
+      loginFoot: "Need access? Contact your agency admin.",
+      wsTag: "Active workspace",
+      navLabel: "Dashboard",
+      navDasbor: "Dashboard",
+      pageTitle: "Dashboard",
+      logout: "Sign out",
+      orgLabel: "Organization",
+      welcomeTitle: "Welcome to Creadra",
+      welcomeCopy: "One flow, fully in your control: guided intake, AI-assisted scoping, an interactive proposal, and final client approval.",
+      miniIntake: "Intake",
+      miniLingkup: "AI scoping",
+      miniProposal: "Interactive proposal",
+      miniPersetujuan: "Approval",
+      flowTitle: "Feature 01 flow",
+      flowSub: "Three steps from prospect to approved proposal",
+      step1Title: "Intake",
+      step1Copy: "Clients fill a guided brief through a link; data lands in the workspace automatically.",
+      step1Status: "Active",
+      step2Title: "Proposal",
+      step2Copy: "Scope is built from agency templates and pricing is calculated per role rate.",
+      step2Status: "Active",
+      step3Title: "Approval",
+      step3Copy: "Clients review, comment on sections, and approve the proposal on one interactive page.",
+      step3Status: "Final stage",
+      emptyTitle: "No leads yet",
+      emptyCopy: "Share your intake link to start receiving prospects.",
+      emptyCta: "Share intake link",
+      primTitle: "Dashboard primitives",
+      primSub: "Shared tokens for every Creadra screen",
+      primBtn: "Buttons",
+      primCreate: "Create proposal",
+      primSave: "Save draft",
+      primCancel: "Cancel",
+      primField: "Focused input",
+      primChips: "Lead status",
+      primSearchLabel: "Search leads or proposals",
+      toastOut: "You signed out of the Creadra dashboard",
+      toastCreate: "Opening a new proposal editor",
+      toastShare: "Intake link copied to the clipboard",
+      toastSearch: "Searching across the workspace"
+    }
+  };
+
+  var locale = "id";
+  var toggles = Array.prototype.slice.call(document.querySelectorAll(".locale-btn"));
+
+  function paint(localeKey) {
+    var d = DICT[localeKey];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (node) {
+      var key = node.getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(d, key)) node.textContent = d[key];
+    });
+    document.documentElement.lang = localeKey;
+    toggles.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-locale") === localeKey));
+    });
+  }
+
+  toggles.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("data-locale");
+      if (next === locale) return;
+      locale = next;
+      paint(locale);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creadra — 02 · Konfigurasi Agensi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Creadra · 02 · Konfigurasi agensi — visual contract
+   Token dan komponen sama persis dengan 01-auth-rbac-foundation.html
+   ============================================================ */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #eef2ff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --ring: #4f46e5;
+
+  --r-button: 6px;
+  --r-badge: 6px;
+  --r-card: 8px;
+  --r-modal: 12px;
+  --r-chip: 9999px;
+
+  --sidebar-w: 240px;
+  --topbar-h: 56px;
+
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+::selection { background: var(--accent); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--r-button);
+}
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ===== Bingkai dokumen: tiga layar ditumpuk vertikal ===== */
+.doc { display: flex; flex-direction: column; gap: 32px; padding: 32px 24px 48px; }
+.screen { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+
+.caption-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.caption-bar .caption-route { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0.04em; text-transform: none; }
+
+.stage-frame {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+/* ============================================================
+   App shell — sama persis dengan 01-auth-rbac-foundation.html
+   ============================================================ */
+.dash-frame { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 520px; }
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
+  gap: 22px;
+}
+.workspace { display: flex; align-items: center; gap: 10px; padding: 0 4px 16px; border-bottom: 1px solid var(--border); }
+.workspace-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  color: var(--primary);
+  flex: none;
+}
+.workspace-mark svg { width: 19px; height: 19px; }
+.workspace-meta { min-width: 0; }
+.workspace-name { display: block; font-size: 14px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.workspace-tag { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 11.5px; color: var(--muted-foreground); }
+.workspace-tag .pulse { width: 6px; height: 6px; border-radius: var(--r-chip); background: var(--success); flex: none; }
+
+.nav-label {
+  padding: 0 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.nav-list { display: flex; flex-direction: column; gap: 3px; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  border-radius: var(--r-button);
+  background: transparent;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-align: left;
+  transition: background-color 140ms ease-out;
+}
+.nav-item svg { width: 17px; height: 17px; flex: none; color: var(--muted-foreground); }
+.nav-item:hover { background: var(--muted); }
+.nav-item[aria-current="page"] { background: var(--accent); color: var(--primary); font-weight: 600; }
+.nav-item[aria-current="page"] svg { color: var(--primary); }
+.sidebar-foot { margin-top: auto; padding: 14px 8px 0; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted-foreground); }
+.sidebar-foot strong { display: block; font-size: 12px; font-weight: 600; color: var(--foreground); letter-spacing: 0.02em; }
+.sidebar-foot .mono { font-size: 11px; }
+
+.dash-main { display: flex; flex-direction: column; min-width: 0; background: var(--background); }
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--topbar-h);
+  flex: none;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.topbar h2 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.topbar .crumb { font-size: 12.5px; color: var(--muted-foreground); }
+.topbar-spacer { flex: 1 1 auto; }
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-chip);
+  background: var(--card);
+  padding: 4px 12px 4px 5px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-chip);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: none;
+}
+.user-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; }
+.user-org { font-size: 11px; color: var(--muted-foreground); }
+.role-badge {
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-chip);
+  background: var(--accent);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  flex: none;
+}
+
+/* Sub-nav pengaturan (pill) */
+.subnav { display: flex; align-items: center; gap: 4px; padding: 12px 22px; background: var(--card); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.subnav-item {
+  border: 1px solid transparent;
+  border-radius: var(--r-chip);
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+}
+.subnav-item:hover { color: var(--foreground); background: var(--muted); }
+.subnav-item[aria-current="true"] { background: var(--accent); color: var(--primary); border-color: color-mix(in srgb, var(--primary) 22%, var(--card)); }
+
+.content { padding: 24px 22px 30px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* ============================================================
+   Komponen — gaya sama dengan 01
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--r-button);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 16px;
+  white-space: nowrap;
+  transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--primary); color: var(--primary-foreground); }
+.btn-primary:hover { background: color-mix(in srgb, var(--primary) 88%, var(--foreground)); }
+.btn-secondary { background: var(--card); color: var(--foreground); border-color: var(--border); }
+.btn-secondary:hover { background: var(--muted); border-color: color-mix(in srgb, var(--foreground) 20%, var(--border)); }
+.btn-ghost { background: transparent; color: var(--muted-foreground); }
+.btn-ghost:hover { background: var(--muted); color: var(--foreground); }
+.btn-destructive { background: transparent; color: var(--destructive); }
+.btn-destructive:hover { background: color-mix(in srgb, var(--destructive) 10%, var(--card)); }
+.btn-sm { padding: 6px 11px; font-size: 13px; }
+.btn-xs { padding: 4px 8px; font-size: 12px; }
+.btn-block { width: 100%; }
+
+.field-input, .select-input {
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: var(--r-button);
+  color: var(--foreground);
+  font-size: 14px;
+  padding: 8px 11px;
+  transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.field-input { width: 100%; }
+.field-input::placeholder { color: var(--muted-foreground); }
+.field-input:hover, .select-input:hover { border-color: color-mix(in srgb, var(--foreground) 22%, var(--input)); }
+.field-input:focus-visible, .select-input:focus-visible {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent);
+  outline: none;
+}
+.select-wrap { position: relative; display: inline-flex; }
+.select-input { appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer; }
+.select-wrap .od-icon {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--muted-foreground); pointer-events: none;
+}
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field > label, .field-label { font-size: 13px; font-weight: 600; color: var(--foreground); }
+.field-hint { font-size: 12px; color: var(--muted-foreground); line-height: 1.45; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--r-chip);
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.chip .dot { width: 6px; height: 6px; border-radius: var(--r-chip); flex: none; }
+.chip-success { color: var(--foreground); background: color-mix(in srgb, var(--success) 10%, var(--card)); border-color: color-mix(in srgb, var(--success) 28%, var(--card)); }
+.chip-success .dot { background: var(--success); }
+.chip-warning { color: var(--foreground); background: color-mix(in srgb, var(--warning) 12%, var(--card)); border-color: color-mix(in srgb, var(--warning) 30%, var(--card)); }
+.chip-warning .dot { background: var(--warning); }
+.chip-destructive { color: var(--foreground); background: color-mix(in srgb, var(--destructive) 10%, var(--card)); border-color: color-mix(in srgb, var(--destructive) 28%, var(--card)); }
+.chip-destructive .dot { background: var(--destructive); }
+
+/* ============================================================
+   Screen A — pengaturan
+   ============================================================ */
+.settings-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+
+.section-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow: hidden;
+}
+.section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.section-head h3 { font-size: 14.5px; font-weight: 700; letter-spacing: -0.005em; }
+.section-head p { font-size: 12.5px; color: var(--muted-foreground); margin-top: 2px; }
+.section-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+
+.row-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+/* Dropzone logo */
+.dropzone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px dashed color-mix(in srgb, var(--foreground) 22%, var(--border));
+  border-radius: var(--r-card);
+  background: var(--muted);
+  padding: 14px;
+}
+.dropzone-thumb {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-button);
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  flex: none;
+  overflow: hidden;
+}
+.dropzone-thumb svg { width: 26px; height: 26px; }
+.dropzone-copy { min-width: 0; flex: 1; }
+.dropzone-copy strong { display: block; font-size: 13px; font-weight: 600; }
+.dropzone-copy .field-hint { margin-top: 2px; }
+
+/* Warna utama */
+.color-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.color-input {
+  width: 46px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--input);
+  border-radius: var(--r-button);
+  background: var(--card);
+  cursor: pointer;
+}
+.color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.color-input::-webkit-color-swatch { border: 0; border-radius: 4px; }
+.color-input::-moz-color-swatch { border: 0; border-radius: 4px; }
+.color-hex { font-family: var(--font-mono); font-size: 13px; color: var(--foreground); min-width: 82px; }
+
+.swatch-preview {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--muted);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.swatch-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+.swatch-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.swatch-row .btn { pointer-events: none; }
+.swatch-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-chip);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  pointer-events: none;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: var(--r-badge);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.note svg { width: 15px; height: 15px; flex: none; margin-top: 1px; }
+.note-danger { border: 1px solid color-mix(in srgb, var(--destructive) 32%, var(--card)); background: color-mix(in srgb, var(--destructive) 8%, var(--card)); color: var(--destructive); }
+.note-success { border: 1px solid color-mix(in srgb, var(--success) 30%, var(--card)); background: color-mix(in srgb, var(--success) 8%, var(--card)); color: var(--success); }
+
+/* Termin 40/40/20 */
+.steps-input { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.step-input { display: flex; flex-direction: column; gap: 5px; }
+.step-input .field-input { text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.step-input .step-caption { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); text-align: center; }
+
+/* Toggle switch */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.toggle-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: var(--r-chip);
+  background: var(--input);
+  flex: none;
+  transition: background-color 160ms ease-out;
+}
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 18%, transparent);
+  transition: transform 160ms ease-out;
+}
+.toggle[aria-pressed="true"] .toggle-track { background: var(--primary); }
+.toggle[aria-pressed="true"] .toggle-track::after { transform: translateX(16px); }
+.toggle-copy { min-width: 0; }
+.toggle-copy strong { display: block; font-size: 13px; font-weight: 600; color: var(--foreground); }
+.toggle-copy .field-hint { margin-top: 1px; }
+
+/* Secret masked */
+.secret-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.secret-value {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--r-button);
+  padding: 7px 11px;
+  letter-spacing: 0.04em;
+}
+
+/* Bar simpan sticky */
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  backdrop-filter: blur(6px);
+  padding: 12px 22px;
+  flex-wrap: wrap;
+}
+.save-bar .save-note { font-size: 12.5px; color: var(--muted-foreground); }
+
+/* ============================================================
+   Screen B & C — tabel data
+   ============================================================ */
+.table-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--card);
+  overflow: hidden;
+}
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.search-box { position: relative; width: min(280px, 100%); }
+.search-box svg {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; color: var(--muted-foreground); pointer-events: none;
+}
+.search-box .field-input { padding-left: 33px; }
+.toolbar-spacer { flex: 1 1 auto; }
+
+.table-scroll { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 640px;
+}
+.data-table thead tr { border-bottom: 1px solid var(--border); }
+.data-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+.data-table th.num, .data-table td.num { text-align: right; }
+.data-table td { padding: 11px 16px; border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, var(--card)); vertical-align: middle; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table tbody tr { transition: background-color 120ms ease-out; }
+.data-table tbody tr:hover { background: var(--muted); }
+.role-name { font-weight: 600; color: var(--foreground); }
+.role-sub { font-size: 12px; color: var(--muted-foreground); }
+.updated { font-size: 12.5px; color: var(--muted-foreground); white-space: nowrap; }
+.actions { display: flex; align-items: center; gap: 4px; justify-content: flex-end; }
+
+.inline-edit { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.inline-edit .field-input { width: 132px; text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; padding: 6px 9px; font-size: 13px; }
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-button);
+  background: var(--card);
+  color: var(--muted-foreground);
+  flex: none;
+  transition: background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+}
+.icon-btn svg { width: 15px; height: 15px; }
+.icon-btn:hover { color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 22%, var(--border)); background: var(--muted); }
+.icon-btn.icon-ok:hover { color: var(--success); border-color: color-mix(in srgb, var(--success) 40%, var(--border)); }
+.icon-btn.icon-cancel:hover { color: var(--destructive); border-color: color-mix(in srgb, var(--destructive) 40%, var(--border)); }
+
+.table-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--muted);
+  font-size: 12.5px;
+  color: var(--muted-foreground);
+}
+.table-foot svg { width: 15px; height: 15px; flex: none; color: var(--muted-foreground); }
+
+.empty-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px dashed color-mix(in srgb, var(--foreground) 16%, var(--border));
+  border-radius: var(--r-card);
+  background: var(--card);
+  padding: 14px 16px;
+}
+.empty-strip .empty-dot {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-chip);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  flex: none;
+}
+.empty-strip .empty-dot svg { width: 17px; height: 17px; }
+.empty-strip p { font-size: 13px; color: var(--muted-foreground); }
+.empty-strip p strong { color: var(--foreground); font-weight: 600; }
+
+/* Toast lokal */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--r-card);
+  background: var(--card);
+  color: var(--foreground);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--foreground) 12%, transparent);
+  animation: toast-in 200ms ease-out;
+}
+.toast svg { width: 16px; height: 16px; color: var(--primary); flex: none; }
+.toast.is-out { animation: toast-out 160ms ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 1100px) {
+  .settings-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .dash-frame { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    flex-direction: row;
+    align-items: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 14px;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .workspace { padding: 0 8px 0 4px; border-bottom: 0; border-right: 1px solid var(--border); }
+  .sidebar-nav { flex: 1 1 auto; }
+  .nav-list { flex-direction: row; }
+  .nav-item { width: auto; }
+  .sidebar-foot { margin-top: 0; padding: 0 0 0 8px; border-top: 0; border-left: 1px solid var(--border); margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .doc { padding: 20px 14px 36px; gap: 24px; }
+  .content { padding: 18px 14px 24px; }
+  .topbar { padding: 0 14px; gap: 10px; }
+  .user-chip { padding-right: 9px; }
+  .user-meta { display: none; }
+  .row-2, .row-3 { grid-template-columns: minmax(0, 1fr); }
+  .steps-input { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .subnav { padding: 10px 14px; }
+}
+@media (max-width: 390px) {
+  .doc { padding: 14px 10px 30px; }
+  .topbar { flex-wrap: wrap; height: auto; padding: 10px 12px; gap: 8px; }
+  .topbar h2 { width: 100%; }
+  .role-badge { order: 3; margin-left: auto; }
+  .sidebar { gap: 10px; padding: 10px; }
+  .workspace-tag, .sidebar-foot { display: none; }
+  .subnav-item { padding: 6px 10px; font-size: 12.5px; }
+  .section-body, .table-toolbar, .table-foot { padding-left: 14px; padding-right: 14px; }
+  .section-head { padding: 14px; flex-direction: column; gap: 4px; }
+  .data-table { min-width: 560px; }
+  .steps-input { grid-template-columns: minmax(0, 1fr); }
+  .btn { padding: 9px 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="doc">
+
+  <!-- ============================================================
+       SCREEN A — Pengaturan agensi
+       ============================================================ -->
+  <section class="screen" id="screen-settings" aria-labelledby="caption-settings">
+    <div class="caption-bar">
+      <span id="caption-settings">02 · Pengaturan agensi</span>
+      <span class="caption-route">/pengaturan · admin agensi</span>
+    </div>
+
+    <div class="stage-frame">
+      <div class="dash-frame">
+
+        <aside class="sidebar" aria-label="Ruang kerja">
+          <div class="workspace">
+            <span class="workspace-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+              </svg>
+            </span>
+            <span class="workspace-meta">
+              <span class="workspace-name">Creadib</span>
+              <span class="workspace-tag"><span class="pulse" aria-hidden="true"></span>Ruang kerja aktif</span>
+            </span>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Navigasi utama">
+            <div class="nav-label">Ruang kerja</div>
+            <ul class="nav-list">
+              <li>
+                <button class="nav-item" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/>
+                    <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+                  </svg>
+                  <span>Dasbor</span>
+                </button>
+              </li>
+              <li>
+                <button class="nav-item" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Pengaturan</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="sidebar-foot">
+            <strong>Organisasi</strong>
+            <span class="mono">PT Nusantara Sehat</span>
+          </div>
+        </aside>
+
+        <div class="dash-main">
+          <header class="topbar">
+            <h2>Pengaturan</h2>
+            <span class="crumb">/ Pengaturan agensi</span>
+            <span class="topbar-spacer"></span>
+            <div class="user-chip">
+              <span class="avatar" aria-hidden="true">RD</span>
+              <span class="user-meta">
+                <span class="user-name">Rani Dewanti</span>
+                <span class="user-org">PT Nusantara Sehat</span>
+              </span>
+              <span class="role-badge">OWNER</span>
+            </div>
+          </header>
+
+          <nav class="subnav" aria-label="Bagian pengaturan">
+            <button class="subnav-item" type="button" data-screen="umum" aria-current="true">Umum</button>
+            <button class="subnav-item" type="button" data-screen="tarif">Kartu tarif</button>
+            <button class="subnav-item" type="button" data-screen="katalog">Katalog</button>
+          </nav>
+
+          <main class="content">
+            <div class="settings-grid">
+
+              <!-- Kartu 1: Brand & white-label -->
+              <article class="section-card">
+                <div class="section-head">
+                  <div>
+                    <h3>Brand &amp; white-label</h3>
+                    <p>Cara Creadra tampil di depan klien Anda</p>
+                  </div>
+                  <span class="chip chip-success"><span class="dot" aria-hidden="true"></span>DISIMPAN</span>
+                </div>
+                <div class="section-body">
+                  <div class="row-2">
+                    <div class="form-field">
+                      <label for="ws-name">Nama ruang kerja</label>
+                      <input class="field-input" id="ws-name" type="text" value="Creadib">
+                      <span class="field-hint">Ditampilkan di sidebar dan footer proposal.</span>
+                    </div>
+                    <div class="form-field">
+                      <label for="ws-tagline">Tagline</label>
+                      <input class="field-input" id="ws-tagline" type="text" value="Studio digital untuk klien yang berkembang">
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <span class="field-label">Logo</span>
+                    <div class="dropzone">
+                      <span class="dropzone-thumb" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+                        </svg>
+                      </span>
+                      <span class="dropzone-copy">
+                        <strong>creadib-mark.svg</strong>
+                        <span class="field-hint">PNG, JPG, SVG, atau WEBP, maks 2MB</span>
+                      </span>
+                      <button class="btn btn-secondary btn-sm" type="button" id="pick-logo">Ganti logo</button>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="ws-color">Warna utama</label>
+                    <div class="color-row">
+                      <input class="color-input" id="ws-color" type="color" value="#4f46e5" aria-describedby="color-note">
+                      <span class="color-hex mono" id="color-hex">#4F46E5</span>
+                      <div class="select-wrap">
+                        <select class="select-input" id="ws-color-preset" aria-label="Preset warna utama">
+                          <option value="#4f46e5">Indigo Creadra</option>
+                          <option value="#16a34a">Hijau Nusantara</option>
+                          <option value="#d97706">Oranye Tempera</option>
+                          <option value="#dc2626">Merah Semedi</option>
+                        </select>
+                        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="swatch-preview">
+                    <span class="swatch-label">Pratinjau langsung</span>
+                    <div class="swatch-row">
+                      <span class="btn btn-primary" id="preview-btn">Lihat pratinjau proposal</span>
+                      <span class="swatch-badge" id="preview-badge">AKTIF</span>
+                    </div>
+                    <div class="note note-success" id="color-note" role="status">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                      <span>Kontras teks 8,4:1 — aman.</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Kartu 2: Kebijakan harga -->
+              <article class="section-card">
+                <div class="section-head">
+                  <div>
+                    <h3>Kebijakan harga</h3>
+                    <p>Digunakan pada setiap estimasi baru</p>
+                  </div>
+                </div>
+                <div class="section-body">
+                  <div class="row-2">
+                    <div class="form-field">
+                      <label for="ws-currency">Mata uang</label>
+                      <div class="select-wrap" style="width:100%;">
+                        <select class="select-input" id="ws-currency" style="width:100%;">
+                          <option>IDR — Rupiah Indonesia</option>
+                          <option>USD — Dolar Amerika</option>
+                          <option>SGD — Dolar Singapura</option>
+                        </select>
+                        <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                      </div>
+                    </div>
+                    <div class="form-field">
+                      <label for="ws-ppn">PPN</label>
+                      <input class="field-input mono" id="ws-ppn" type="text" value="11" inputmode="decimal">
+                      <span class="field-hint">Persentase pajak ditambahkan ke subtotal.</span>
+                    </div>
+                  </div>
+
+                  <div class="row-2">
+                    <div class="form-field">
+                      <label for="ws-buffer">Buffer</label>
+                      <input class="field-input mono" id="ws-buffer" type="text" value="15" inputmode="decimal">
+                      <span class="field-hint">Cadangan untuk perubahan lingkup.</span>
+                    </div>
+                    <div class="form-field">
+                      <span class="field-label">Rentang estimasi</span>
+                      <div class="row-2" style="gap:8px;">
+                        <input class="field-input mono" id="ws-range-min" type="text" value="−10%" inputmode="text" aria-label="Batas bawah rentang estimasi">
+                        <input class="field-input mono" id="ws-range-max" type="text" value="+20%" inputmode="text" aria-label="Batas atas rentang estimasi">
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <span class="field-label">Syarat pembayaran</span>
+                    <div class="steps-input">
+                      <span class="step-input">
+                        <input class="field-input" id="ws-pay-1" type="text" value="40" inputmode="decimal" aria-label="Persentase tahap DP">
+                        <span class="step-caption">DP</span>
+                      </span>
+                      <span class="step-input">
+                        <input class="field-input" id="ws-pay-2" type="text" value="40" inputmode="decimal" aria-label="Persentase tahap UAT">
+                        <span class="step-caption">UAT</span>
+                      </span>
+                      <span class="step-input">
+                        <input class="field-input" id="ws-pay-3" type="text" value="20" inputmode="decimal" aria-label="Persentase tahap Go-Live">
+                        <span class="step-caption">Go-Live</span>
+                      </span>
+                    </div>
+                    <span class="field-hint">Persentase disimpan per kebijakan dan setiap proposal dihitung ulang otomatis.</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Kartu 3: Booking & integrasi -->
+              <article class="section-card" style="grid-column: 1 / -1;">
+                <div class="section-head">
+                  <div>
+                    <h3>Booking &amp; integrasi</h3>
+                    <p>Hubungkan kalender dan webhook agensi</p>
+                  </div>
+                </div>
+                <div class="section-body">
+                  <div class="row-2">
+                    <div class="form-field">
+                      <label for="ws-booking">Booking URL</label>
+                      <input class="field-input mono" id="ws-booking" type="text" value="https://cal.com/creadib/intro">
+                      <span class="field-hint">Tautan ini muncul di setiap proposal.</span>
+                    </div>
+                    <div class="form-field">
+                      <label for="ws-webhook">Webhook URL</label>
+                      <input class="field-input mono" id="ws-webhook" type="text" value="https://hook.creadib.id/v1/proposal">
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <span class="field-label">Webhook secret</span>
+                    <div class="secret-row">
+                      <span class="secret-value mono" id="ws-secret">•••• •••• •••• a91f</span>
+                      <button class="btn btn-ghost btn-sm" type="button" id="copy-secret">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Salin
+                      </button>
+                    </div>
+                    <span class="field-hint">Rahasia hanya ditampilkan sekali saat dibuat.</span>
+                  </div>
+
+                  <div class="section-body" style="padding:0; gap:12px;">
+                    <button class="toggle" type="button" id="toggle-publish" aria-pressed="false">
+                      <span class="toggle-track" aria-hidden="true"></span>
+                      <span class="toggle-copy">
+                        <strong>Publikasikan proposal otomatis</strong>
+                        <span class="field-hint">Proposal dikirim ke klien begaku disetujui internal.</span>
+                      </span>
+                    </button>
+                    <button class="toggle" type="button" id="toggle-scope" aria-pressed="true">
+                      <span class="toggle-track" aria-hidden="true"></span>
+                      <span class="toggle-copy">
+                        <strong>Izinkan prospek menyesuaikan lingkup</strong>
+                        <span class="field-hint">Klien dapat membuka atau menutup fitur pada proposal interaktif.</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="save-bar">
+              <button class="btn btn-primary" type="button" id="save-settings">Simpan pengaturan</button>
+              <span class="save-note">Perubahan warna diterapkan saat navigasi berikutnya.</span>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN B — Kartu tarif
+       ============================================================ -->
+  <section class="screen" id="screen-rates" aria-labelledby="caption-rates">
+    <div class="caption-bar">
+      <span id="caption-rates">02 · Kartu tarif</span>
+      <span class="caption-route">/pengaturan/kartu-tarif · #11</span>
+    </div>
+
+    <div class="stage-frame">
+      <div class="dash-frame">
+
+        <aside class="sidebar" aria-label="Ruang kerja">
+          <div class="workspace">
+            <span class="workspace-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+              </svg>
+            </span>
+            <span class="workspace-meta">
+              <span class="workspace-name">Creadib</span>
+              <span class="workspace-tag"><span class="pulse" aria-hidden="true"></span>Ruang kerja aktif</span>
+            </span>
+          </div>
+          <nav class="sidebar-nav" aria-label="Navigasi utama">
+            <div class="nav-label">Ruang kerja</div>
+            <ul class="nav-list">
+              <li>
+                <button class="nav-item" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/>
+                    <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+                  </svg>
+                  <span>Dasbor</span>
+                </button>
+              </li>
+              <li>
+                <button class="nav-item" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Pengaturan</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <div class="sidebar-foot">
+            <strong>Organisasi</strong>
+            <span class="mono">PT Nusantara Sehat</span>
+          </div>
+        </aside>
+
+        <div class="dash-main">
+          <header class="topbar">
+            <h2>Pengaturan</h2>
+            <span class="crumb">/ Kartu tarif</span>
+            <span class="topbar-spacer"></span>
+            <div class="user-chip">
+              <span class="avatar" aria-hidden="true">RD</span>
+              <span class="user-meta">
+                <span class="user-name">Rani Dewanti</span>
+                <span class="user-org">PT Nusantara Sehat</span>
+              </span>
+              <span class="role-badge">OWNER</span>
+            </div>
+          </header>
+
+          <nav class="subnav" aria-label="Bagian pengaturan">
+            <button class="subnav-item" type="button" data-screen="umum">Umum</button>
+            <button class="subnav-item" type="button" data-screen="tarif" aria-current="true">Kartu tarif</button>
+            <button class="subnav-item" type="button" data-screen="katalog">Katalog</button>
+          </nav>
+
+          <main class="content">
+            <article class="table-card">
+              <div class="table-toolbar">
+                <span class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <label class="visually-hidden" for="rate-search">Cari peran</label>
+                  <input class="field-input" id="rate-search" type="search" placeholder="Cari peran…">
+                </span>
+                <span class="toolbar-spacer"></span>
+                <button class="btn btn-primary btn-sm" type="button" id="add-role">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  Tambah peran
+                </button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="data-table">
+                  <caption class="visually-hidden">Kartu tarif peran agensi</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Peran</th>
+                      <th scope="col" class="num">Tarif harian</th>
+                      <th scope="col">Diperbarui</th>
+                      <th scope="col" class="num">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="role-name">Tech Lead</span></td>
+                      <td class="num mono">Rp 2.500.000</td>
+                      <td class="updated">28 Des 2026</td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>
+                        <span class="role-name">Senior Frontend Engineer</span>
+                        <br><span class="role-sub">Sedang disunting</span>
+                      </td>
+                      <td class="num">
+                        <span class="inline-edit">
+                          <input class="field-input" type="text" value="2.000.000" inputmode="decimal" aria-label="Tarif harian Senior Frontend Engineer">
+                          <button class="icon-btn icon-ok" type="button" aria-label="Simpan tarif">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                          </button>
+                          <button class="icon-btn icon-cancel" type="button" aria-label="Batal sunting">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+                          </button>
+                        </span>
+                      </td>
+                      <td class="updated">28 Des 2026</td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Backend Engineer</span></td>
+                      <td class="num mono">Rp 1.900.000</td>
+                      <td class="updated">21 Des 2026</td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">UI/UX Designer</span></td>
+                      <td class="num mono">Rp 1.800.000</td>
+                      <td class="updated">18 Des 2026</td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">QA Engineer</span></td>
+                      <td class="num mono">Rp 1.400.000</td>
+                      <td class="updated">15 Des 2026</td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-foot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+                <span>Estimasi AI selalu dihitung dari tarif di tabel ini.</span>
+              </div>
+            </article>
+
+            <div class="empty-strip">
+              <span class="empty-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8"/><path d="M8 14h5"/></svg>
+              </span>
+              <p><strong>Belum ada peran</strong> — tambahkan peran pertama untuk menghitung estimasi.</p>
+              <span class="toolbar-spacer"></span>
+              <button class="btn btn-secondary btn-sm" type="button">Tambah peran</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCREEN C — Katalog layanan
+       ============================================================ -->
+  <section class="screen" id="screen-catalog" aria-labelledby="caption-catalog">
+    <div class="caption-bar">
+      <span id="caption-catalog">02 · Katalog layanan</span>
+      <span class="caption-route">/pengaturan/katalog · #12</span>
+    </div>
+
+    <div class="stage-frame">
+      <div class="dash-frame">
+
+        <aside class="sidebar" aria-label="Ruang kerja">
+          <div class="workspace">
+            <span class="workspace-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 18V6h4.2a3.8 3.8 0 0 1 0 7.6H7"/>
+              </svg>
+            </span>
+            <span class="workspace-meta">
+              <span class="workspace-name">Creadib</span>
+              <span class="workspace-tag"><span class="pulse" aria-hidden="true"></span>Ruang kerja aktif</span>
+            </span>
+          </div>
+          <nav class="sidebar-nav" aria-label="Navigasi utama">
+            <div class="nav-label">Ruang kerja</div>
+            <ul class="nav-list">
+              <li>
+                <button class="nav-item" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/>
+                    <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/>
+                  </svg>
+                  <span>Dasbor</span>
+                </button>
+              </li>
+              <li>
+                <button class="nav-item" type="button" aria-current="page">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                  </svg>
+                  <span>Pengaturan</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <div class="sidebar-foot">
+            <strong>Organisasi</strong>
+            <span class="mono">PT Nusantara Sehat</span>
+          </div>
+        </aside>
+
+        <div class="dash-main">
+          <header class="topbar">
+            <h2>Pengaturan</h2>
+            <span class="crumb">/ Katalog layanan</span>
+            <span class="topbar-spacer"></span>
+            <div class="user-chip">
+              <span class="avatar" aria-hidden="true">RD</span>
+              <span class="user-meta">
+                <span class="user-name">Rani Dewanti</span>
+                <span class="user-org">PT Nusantara Sehat</span>
+              </span>
+              <span class="role-badge">OWNER</span>
+            </div>
+          </header>
+
+          <nav class="subnav" aria-label="Bagian pengaturan">
+            <button class="subnav-item" type="button" data-screen="umum">Umum</button>
+            <button class="subnav-item" type="button" data-screen="tarif">Kartu tarif</button>
+            <button class="subnav-item" type="button" data-screen="katalog" aria-current="true">Katalog</button>
+          </nav>
+
+          <main class="content">
+            <article class="table-card">
+              <div class="table-toolbar">
+                <span class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                  <label class="visually-hidden" for="catalog-search">Cari fitur</label>
+                  <input class="field-input" id="catalog-search" type="search" placeholder="Cari fitur…">
+                </span>
+                <span class="select-wrap">
+                  <label class="visually-hidden" for="catalog-filter">Filter kompleksitas</label>
+                  <select class="select-input" id="catalog-filter">
+                    <option>Semua kompleksitas</option>
+                    <option>Sederhana</option>
+                    <option>Sedang</option>
+                    <option>Kompleks</option>
+                  </select>
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </span>
+                <span class="toolbar-spacer"></span>
+                <button class="btn btn-primary btn-sm" type="button" id="add-feature">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  Tambah fitur
+                </button>
+              </div>
+
+              <div class="table-scroll">
+                <table class="data-table">
+                  <caption class="visually-hidden">Katalog fitur referensi</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Fitur referensi</th>
+                      <th scope="col" class="num">Man-days dasar</th>
+                      <th scope="col">Kompleksitas</th>
+                      <th scope="col" class="num">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="role-name">Autentikasi &amp; peran pengguna</span></td>
+                      <td class="num mono">8</td>
+                      <td><span class="chip chip-warning"><span class="dot" aria-hidden="true"></span>SEDANG</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Manajemen langganan &amp; pembayaran</span></td>
+                      <td class="num mono">16</td>
+                      <td><span class="chip chip-destructive"><span class="dot" aria-hidden="true"></span>KOMPLEKS</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Dasbor analitik &amp; laporan</span></td>
+                      <td class="num mono">12</td>
+                      <td><span class="chip chip-destructive"><span class="dot" aria-hidden="true"></span>KOMPLEKS</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Notifikasi email &amp; aplikasi</span></td>
+                      <td class="num mono">6</td>
+                      <td><span class="chip chip-success"><span class="dot" aria-hidden="true"></span>SEDERHANA</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Integrasi pihak ketiga (API)</span></td>
+                      <td class="num mono">10</td>
+                      <td><span class="chip chip-warning"><span class="dot" aria-hidden="true"></span>SEDANG</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><span class="role-name">Onboarding &amp; panduan produk</span></td>
+                      <td class="num mono">5</td>
+                      <td><span class="chip chip-success"><span class="dot" aria-hidden="true"></span>SEDERHANA</span></td>
+                      <td class="actions">
+                        <button class="btn btn-ghost btn-xs" type="button">Ubah</button>
+                        <button class="btn btn-destructive btn-xs" type="button">Hapus</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="table-foot">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>
+                <span>Katalog menjadi bahan AI saat menyusun lingkup.</span>
+              </div>
+            </article>
+
+            <div class="empty-strip">
+              <span class="empty-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+              </span>
+              <p><strong>Katalog kosong</strong> — tambahkan fitur referensi pertama.</p>
+              <span class="toolbar-spacer"></span>
+              <button class="btn btn-secondary btn-sm" type="button">Tambah fitur</button>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toast-host" aria-live="polite" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var host = document.getElementById("toast-host");
+
+  function showToast(message) {
+    var stale = host.querySelector(".toast");
+    if (stale) stale.remove();
+    var el = document.createElement("div");
+    el.className = "toast";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M20 6L9 17l-5-5");
+    svg.appendChild(path);
+    var text = document.createElement("span");
+    text.textContent = message;
+    el.appendChild(svg);
+    el.appendChild(text);
+    host.appendChild(el);
+    window.setTimeout(function () {
+      el.classList.add("is-out");
+      window.setTimeout(function () { el.remove(); }, 180);
+    }, 2600);
+  }
+
+  /* ===== Toggle switch ===== */
+  function bindToggle(id, message) {
+    var btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      showToast(message(next));
+    });
+  }
+  bindToggle("toggle-publish", function (on) {
+    return on ? "Proposal akan dipublikasikan otomatis" : "Publikasi otomatis dinonaktifkan";
+  });
+  bindToggle("toggle-scope", function (on) {
+    return on ? "Prospek dapat menyesuaikan lingkup" : "Penyesuaian lingkup oleh prospek dinonaktifkan";
+  });
+
+  /* ===== Salin webhook secret ===== */
+  var copyBtn = document.getElementById("copy-secret");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var done = function () { showToast("Webhook secret disalin ke papan klip"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("whsec_a91f3c2e").then(done, done);
+      } else {
+        done();
+      }
+    });
+  }
+
+  /* ===== Pratinjau warna utama ===== */
+  var colorInput = document.getElementById("ws-color");
+  var colorPreset = document.getElementById("ws-color-preset");
+  var colorHex = document.getElementById("color-hex");
+  var previewBtn = document.getElementById("preview-btn");
+  var previewBadge = document.getElementById("preview-badge");
+  var colorNote = document.getElementById("color-note");
+
+  function luminance(hex) {
+    var c = [parseInt(hex.slice(1, 3), 16) / 255, parseInt(hex.slice(3, 5), 16) / 255, parseInt(hex.slice(5, 7), 16) / 255];
+    for (var i = 0; i < 3; i++) {
+      c[i] = c[i] <= 0.03928 ? c[i] / 12.92 : Math.pow((c[i] + 0.055) / 1.055, 2.4);
+    }
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) {
+    var la = luminance(a), lb = luminance(b);
+    var hi = Math.max(la, lb), lo = Math.min(la, lb);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function withAlpha(hex, alpha) {
+    var r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+    return "rgba(" + r + ", " + g + ", " + b + ", " + alpha + ")";
+  }
+
+  function paintColor(hex) {
+    colorInput.value = hex;
+    colorHex.textContent = hex.toUpperCase();
+    previewBtn.style.background = hex;
+    previewBadge.style.background = withAlpha(hex, 0.12);
+    previewBadge.style.color = hex;
+    previewBadge.style.border = "1px solid " + withAlpha(hex, 0.32);
+
+    var onWhite = ratio(hex, "#ffffff");
+    var ok = onWhite >= 4.5;
+    colorNote.className = "note " + (ok ? "note-success" : "note-danger");
+    colorNote.innerHTML = "";
+    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    icon.setAttribute("fill", "none");
+    icon.setAttribute("stroke", "currentColor");
+    icon.setAttribute("stroke-width", "2");
+    icon.setAttribute("stroke-linecap", "round");
+    icon.setAttribute("aria-hidden", "true");
+    var p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", ok ? "M20 6L9 17l-5-5" : "M12 8v5");
+    icon.appendChild(p);
+    if (!ok) {
+      var dot = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      dot.setAttribute("d", "M12 16.5v.01");
+      icon.appendChild(dot);
+    }
+    var msg = document.createElement("span");
+    msg.textContent = ok
+      ? "Kontras teks " + onWhite.toFixed(1).replace(".", ",") + ":1 — aman."
+      : "Kontras teks di warna ini " + onWhite.toFixed(1).replace(".", ",") + ":1 — di bawah 4,5:1. Pilih latar lebih gelap atau teks hitam.";
+    colorNote.appendChild(icon);
+    colorNote.appendChild(msg);
+  }
+
+  colorInput.addEventListener("input", function () { paintColor(colorInput.value); });
+  if (colorPreset) {
+    colorPreset.addEventListener("change", function () { paintColor(colorPreset.value); });
+  }
+
+  /* ===== Aksi tabel & toolbar ===== */
+  function bindById(id, message) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function () { showToast(message); });
+  }
+  bindById("save-settings", "Pengaturan agensi disimpan");
+  bindById("add-role", "Menambah peran baru ke kartu tarif");
+  bindById("add-feature", "Menambah fitur referensi ke katalog");
+  bindById("pick-logo", "Membuka pemilih berkas logo");
+
+  /* ===== Sub-navigasi pengaturan: gulir antar layar ===== */
+  var screens = {
+    umum: "screen-settings",
+    tarif: "screen-rates",
+    katalog: "screen-catalog"
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".subnav-item"), function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-screen");
+      var target = document.getElementById(screens[key]);
+      if (!target) return;
+      Array.prototype.forEach.call(
+        document.querySelectorAll('.subnav-item[data-screen="' + key + '"]'),
+        function (b) { b.setAttribute("aria-current", "true"); }
+      );
+      Array.prototype.forEach.call(
+        document.querySelectorAll('.subnav-item:not([data-screen="' + key + '"])'),
+        function (b) { b.setAttribute("aria-current", "false"); }
+      );
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+})();
+</script>
+</body>
+</html>
