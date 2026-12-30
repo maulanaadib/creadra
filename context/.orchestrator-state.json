@@ -32,7 +32,7 @@
     "01": {
       "slug": "auth-rbac-foundation",
       "spec": "context/feature-specs/01-auth-rbac-foundation.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": true,
       "design_approved": false,
@@ -47,7 +47,7 @@
     "02": {
       "slug": "agency-config",
       "spec": "context/feature-specs/02-agency-config.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": true,
       "design_approved": false,
@@ -62,7 +62,7 @@
     "03": {
       "slug": "discovery-intake",
       "spec": "context/feature-specs/03-discovery-intake.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": true,
       "design_approved": false,
@@ -77,7 +77,7 @@
     "04": {
       "slug": "ai-scope-engine",
       "spec": "context/feature-specs/04-ai-scope-engine.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": true,
       "design_approved": false,
@@ -92,7 +92,7 @@
     "05": {
       "slug": "proposal-studio-core",
       "spec": "context/feature-specs/05-proposal-studio-core.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": false,
       "design_approved": false,
@@ -107,7 +107,7 @@
     "06": {
       "slug": "proposal-interactions",
       "spec": "context/feature-specs/06-proposal-interactions.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": false,
       "design_approved": false,
@@ -122,7 +122,7 @@
     "07": {
       "slug": "crm-pipeline",
       "spec": "context/feature-specs/07-crm-pipeline.md",
-      "status": "blocked",
+      "status": "designing",
       "needs_design": true,
       "has_design_artifacts": false,
       "design_approved": false,
@@ -181,5 +181,5 @@
     }
   },
   "created_at": "2026-12-29T08:58:12Z",
-  "updated_at": "2026-12-29T15:48:20Z"
+  "updated_at": "2026-12-30T00:04:16Z"
 }
