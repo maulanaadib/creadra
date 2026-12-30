@@ -7,43 +7,38 @@ quality bar: built-in + check-design-artifact.py
 
 | Screen | Breakpoints | File |
 | --- | --- | --- |
-| #3 Public proposal core (white-label header, summary, architecture, feature ledger, timeline, pricing, assumptions, CTA) | desktop 1360×900, mobile 390×844 | `05-proposal-studio-core-ref.html` (atas) |
-| #8 Proposal editor (shell sidebar, content fields, man-day inputs, pricing preview, version history, publish actions) | desktop 1360×900, mobile 390×844 | `05-proposal-studio-core-ref.html` (bawah) |
+| #3 Public proposal as quotation document (numbered sections 01–05, ledger pricing with double-rule total, stamp status) | desktop 1360×900, mobile 390×844 | `05-proposal-studio-core-ref.html` (atas) |
+| #8 Editor (ink sidebar, man-day inputs, deterministic preview ledger, version history) | desktop 1360×900, mobile 390×844 | `05-proposal-studio-core-ref.html` (bawah) |
 
-artifactCount: 1 — artifactPaths: `design/05-proposal-studio-core-ref.html` (native authoring; no Open Design run for this feature). Backend note: engineer decision 2026-12-30 — features 05–07 authored natively as static HTML; features 01–04 remain open-design artifacts. Same visual contract, disclosed per kickoff.
+artifactCount: 1 — artifactPaths: `design/05-proposal-studio-core-ref.html`. Simulator/comments/approval/PDF slots belong to 06 — absent here by design, not faked.
 
 ## Tokens used
 
-Same ratified set: `#ffffff`, `#171717`, `#f4f4f5`/`#71717a`, `#4f46e5`/`#ffffff` primary, `#eef2ff` accent, `#e4e4e7` border/input, `#16a34a` success (badge aktif), `#dc2626`/`#d97706` available but not needed on this frame; Inter + JetBrains Mono (`tabular-nums` on all money/man-day figures, `Rp 370.185.000` id-ID grouping); radii 6/8 + pills. Timeline fills: primary at 100%/55% opacity steps + muted-foreground 35% (token-mix convention from kickoff). Zero off-token hexes.
+Status is a rotated stamp word (Terbit) in stamp red; totals use double-rule ledger total; editor preview reuses same ledger table (one math, one look). Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#ece8e0`, rules `#e3e0d8`, stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
 
 ## Intentional cross-breakpoint differences
 
-- Desktop: public column max 880px; architecture 3-up grid; ledger is a real table (Modul/Tahap/Hari/Biaya) with right-aligned mono amounts; editor shell 230px sidebar + 2-column form/preview grid.
-- ≤900px: architecture stacks 1-up; editor grid single column; sidebar becomes horizontal scroll strip; man-day rows compress inputs.
-- ≤390px: proposal title 24px, header meta stacks under brand, timeline rows compress (104px label), CTA full-width; no content dropped, no horizontal scroll (ledger table keeps 4 columns — labels/hari wrap inside cells).
+- Desktop: white sheet on paper ground, meta table right, architecture as 3 ruled cells (not cards).
+- ≤900px: architecture stacks; editor sidebar horizontal; preview below form.
+- ≤390px: title 26px serif, meta stacks, ledger cells wrap. No horizontal scroll.
 
 ## Ready-made components
 
-shadcn/ui (token-styled): `card`, `button`, `badge`, `input`, `textarea`, `table`, `separator` (cairan via tokens, bukan fork primitif).
-
-Magic UI (verbatim installation for `/selcy-implement`):
-
-- NumberTicker (editor pricing preview totals): `npx shadcn@latest add "https://magicui.design/r/number-ticker"`
-- AnimatedList (version history rows): `npx shadcn@latest add "https://magicui.design/r/animated-list"`
+shadcn/ui: `table`, `input`, `textarea`, `button`, `badge`→stamp/tag words only. Magic UI: `npx shadcn@latest add "https://magicui.design/r/number-ticker"`, `npx shadcn@latest add "https://magicui.design/r/animated-list"`.
 
 ## References used
 
-- **design-inspiration document/ledger pattern** (kickoff "priced line" signature) — verified in markup: `.ledger` table with Inter-600 feature names, phase pills on the line, mono right-aligned `Rp` amounts and `26,5 hari` man-days; pricing box `.price-box` mirrors the quoted-estimate document anatomy (subtotal → buffer → tax → total → milestones).
-- **magicui `animated-list`** pattern for the version-history ledger rows (v2 draf / v1 aktif) in the editor column.
+- **Quotation-document pattern**: numbered serif sections, ruled ledger with mono right-aligned amounts, meta table + stamp — verified: `.sec` numerals, `table.ledger` double-rule total row, `.stamp` rotated status.
+- Architecture as divided ruled cells instead of card grid (anti-slop: structure by rules, not boxes).
 
 ## Undrawn states
 
-Left to `context/ui-context.md`: loading skeleton for public proposal while version loads; empty state for editor with no versions (first create); error surface for unknown/expired token (generic not-found copy per `error-handling.md` — never an existence oracle); EXPIRED status variant of the header badge; READ-ONLY editor variant when proposal is `APPROVED` (fields disabled — full lock treatment drawn in 06).
+Unknown/expired token generic error surface, EXPIRED stamp variant, editor empty-first-version state, APPROVED read-only editor (lock treatment in 06).
 
 ## Artifact locations
 
-- projectId: `creadra` (existing Open Design project; this feature intentionally not generated there — native backend)
-- Physical artifact: `design/05-proposal-studio-core-ref.html` (in-place, authored directly in repo)
+- projectId: `creadra` (existing Open Design project unused for this pass — native backend per engineer decision 2026-12-30)
+- Physical artifact: `design/05-proposal-studio-core-ref.html` (in-place, authored natively in repo)
 - Linked contract: `design/05-proposal-studio-core-ref.html`
 - Screenshots: `design/05-proposal-studio-core.png` (1360×900), `design/05-proposal-studio-core-mobile.png` (390×844)
 - Ephemeral previewUrl: none (local file)

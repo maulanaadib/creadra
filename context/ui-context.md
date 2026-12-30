@@ -1,38 +1,42 @@
 # UI Context
 
 ## Theme
-Light-first, dark-ready: v1 ships light theme; all colors are CSS custom properties in `globals.css` mapped to Tailwind tokens via `@theme inline` — dark values can be added later without component changes. Components use tokens only: no hardcoded hex, no raw `zinc-*`/`slate-*` palette classes.
-Primary color is white-label: `--primary` is seeded from `AgencyWorkspace.primaryColor` (default `#4f46e5`) via a server-set CSS variable on the root layout; contrast of `--primary-foreground` must stay ≥4.5:1 against it (pick black/white by luminance at render, never by hand).
+Visual identity (engineer-directed redesign, 2026-12-30 — replaces the first pass rejected as generic "AI slop"): **official quotation document**. Surfaces read as a printed, ruled estimate from a serious engineering bureau — paper ground, ink text, hairline rules, numbered sections, ledger tables with double-rule totals, stamp-style status marks. Deliberately NOT a rounded SaaS card grid: no pill badges, no tracked-out ALL-CAPS eyebrows, no indigo/violet defaults, no shadows-as-decoration, no identical card-per-section rhythm. One bold gesture is the *priced line*: every money/man-day figure sits right-aligned in mono tabular type on a ruled ledger line under a numbered serif section heading.
+
+Light-first, dark-ready: v1 ships light; colors are CSS custom properties in `globals.css` mapped to Tailwind tokens via `@theme inline`. Components use tokens only: no hardcoded hex outside token definitions, no raw `zinc-*`/`slate-*` classes.
+`--primary` stays white-label seeded from `AgencyWorkspace.primaryColor` (default ink `#191817`, changeable in settings); `--primary-foreground` is picked by luminance for ≥4.5:1 contrast. The stamp red (`--destructive`) is reserved for status/stamps/errors — never primary actions.
 
 | Role | CSS Variable | Default (light) |
 | --- | --- | --- |
-| Background | `--background` | `#ffffff` |
-| Foreground | `--foreground` | `#171717` |
-| Card | `--card` | `#ffffff` |
-| Muted | `--muted` / `--muted-foreground` | `#f4f4f5` / `#71717a` |
-| Primary (white-label) | `--primary` / `--primary-foreground` | `#4f46e5` / `#ffffff` |
-| Accent | `--accent` | `#eef2ff` |
-| Border/Input | `--border` / `--input` | `#e4e4e7` |
-| Destructive | `--destructive` | `#dc2626` |
-| Success/Warning | `--success` / `--warning` | `#16a34a` / `#d97706` |
+| Paper background | `--background` | `#fdfcfa` |
+| Ink foreground | `--foreground` | `#191817` |
+| Sheet/card | `--card` | `#ffffff` |
+| Muted wash | `--muted` / `--muted-foreground` | `#f3f1ec` / `#6f6a61` |
+| Primary (white-label, default ink) | `--primary` / `--primary-foreground` | `#191817` / `#ffffff` |
+| Accent wash | `--accent` | `#ece8e0` |
+| Rules/borders | `--border` / `--input` | `#e3e0d8` |
+| Stamp red / destructive | `--destructive` | `#c0271b` |
+| Success / warning | `--success` / `--warning` | `#19663f` / `#a85b12` |
 | Ring | `--ring` | same as `--primary` |
 
-Status colors: HOT lead = destructive tint, WARM = warning tint, COLD = muted; proposal status badges use muted/accent/success tokens, never raw hex.
+Status treatment: HOT = stamp-red text/square marker, WARM = warning tone, COLD = muted; proposal status is a bordered stamp word (rotated −2° in print-like contexts), never a filled pill.
 
 ## Typography
 | Role | Font | CSS Variable |
 | --- | --- | --- |
-| UI / headings | Inter | `--font-sans` |
-| Mono (codes, money tables) | JetBrains Mono | `--font-mono` |
-Loaded via `next/font/google` (`display: swap`), subset latin. Headings Inter 600/700 tight tracking; body 400 16px/1.5; moneyfigures always `tabular-nums`.
+| Display (document headings, big numerals) | Georgia, "Times New Roman", serif | `--font-display` |
+| UI / body | Inter | `--font-sans` |
+| Mono (codes, money, scores) | JetBrains Mono | `--font-mono` |
+Inter + JetBrains Mono via `next/font/google` (`display: swap`); Georgia is a system serif (no download). Display serif is for section headings/numerals only — never body copy. Body 400 16px/1.6; figures always `tabular-nums` mono.
 
 ## Border Radius
+Document, not app-chrome: near-square corners everywhere.
 | Context | Class |
 | --- | --- |
-| Buttons/inputs/badges | `rounded-md` (6px) |
-| Cards/panels | `rounded-lg` (8px) |
-| Modals/sheets | `rounded-xl` (12px) |
-| Pills/chips | `rounded-full` |
+| Buttons/inputs | `rounded-[3px]` (3px) |
+| Panels/sheets | `rounded-[2px]` (2px) |
+| Modals | `rounded-[4px]` (4px) |
+| Dots/avatars only | `rounded-full` |
 
 ## Component Conventions
 - shadcn/ui primitives (in `src/components/ui/`) are protected foundation: style via tokens/variants, never fork internals without a spec saying so.
@@ -43,8 +47,8 @@ Loaded via `next/font/google` (`display: swap`), subset latin. Headings Inter 60
 - Responsive: mobile-first; parity breakpoints desktop 1360, mobile 390 (tablet 820 only where a spec names it); no horizontal scroll at 390px; kanban scrolls horizontally per-column on mobile.
 
 ## Design Reference
-design backend: open-design
-design backend (features 05-07): static-html-fallback — native hand-authored prototypes by the orchestrator, per engineer decision 2026-12-30 (designer provider outage; features 01-04 remain valid open-design artifacts)
+design backend: static-html-fallback
+design backend note: ALL features native hand-authored static HTML (engineer decision 2026-12-30); the first open-design pass (01-04) was superseded by the anti-slop redesign and is no longer the visual contract.
 design cadence: upfront-all
 open-design project id: creadra
 All UI features are prototyped via `/selcy-design full` and approved by the engineer (`orch-state.py approve-design`) before any implementation. Artifacts: `design/NN-<slug>.md` + `design/<project>-ref.html` + PNGs (desktop 1360×900, mobile 390×844).

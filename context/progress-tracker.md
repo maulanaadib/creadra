@@ -30,9 +30,10 @@ Update this file whenever the current phase, active feature, or implementation s
 ## Open Questions
 - Seed admin credentials: engineer to set `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` in local `.env` before feature 09 seed runs (never committed). Specs read them from ENV and fail clearly when unset.
 - Real AI provider/key and real email via Resend/SMTP: install at deploy time (features 04/08 build mock+console adapters first).
-- Creadib brand primary color: seed placeholder `#4f46e5`; replace via agency settings when brand hex is ready.
+- Creadib brand primary color: seed placeholder `#191817`; replace via agency settings when brand hex is ready.
 
 ## Architecture Decisions
+- Anti-slop redesign (2026-12-30, engineer-directed): all prototypes native static HTML, document identity (ink/paper/serif ledger, stamp red); default workspace primary `#191817` replaces indigo placeholder. First open-design pass superseded.
 - Modular monolith, 5 bounded modules + `core/` (PRD §3); cross-module via `index.ts`/event-bus only.
 - Deterministic pricing only; LLM never computes totals. Money = `Int` minor units, percents in bps/`bufferPct` per field.
 - Dev DB is the engineer's self-hosted PostgreSQL (db `creadra`, tests `creadra_test`); no per-dev Docker database.
@@ -40,10 +41,10 @@ Update this file whenever the current phase, active feature, or implementation s
 - Tracer Bullet slices, tier Beta; milestone-PR branching (`milestone/<slug>` + `feat/<NN>-<slug>`, human merges PR to `main`).
 
 ## Design
-01-auth-rbac-foundation — _feature 01 designed, artifacts at `design/01-auth-rbac-foundation.md` + `design/01-auth-rbac-foundation-ref.html`_
-02-agency-config — _feature 02 designed, artifacts at `design/02-agency-config.md` + `design/02-agency-config-ref.html`_
-03-discovery-intake — _feature 03 designed, artifacts at `design/03-discovery-intake.md` + `design/03-discovery-intake-ref.html`_
-04-ai-scope-engine — _feature 04 designed, artifacts at `design/04-ai-scope-engine.md` + `design/04-ai-scope-engine-ref.html`_
+01-auth-rbac-foundation — _feature 01 designed (static-html-fallback, native), artifacts at `design/01-auth-rbac-foundation.md` + `design/01-auth-rbac-foundation-ref.html`_
+02-agency-config — _feature 02 designed (static-html-fallback, native), artifacts at `design/02-agency-config.md` + `design/02-agency-config-ref.html`_
+03-discovery-intake — _feature 03 designed (static-html-fallback, native), artifacts at `design/03-discovery-intake.md` + `design/03-discovery-intake-ref.html`_
+04-ai-scope-engine — _feature 04 designed (static-html-fallback, native), artifacts at `design/04-ai-scope-engine.md` + `design/04-ai-scope-engine-ref.html`_
 05-proposal-studio-core — _feature 05 designed (static-html-fallback, native), artifacts at `design/05-proposal-studio-core.md` + `design/05-proposal-studio-core-ref.html`_
 06-proposal-interactions — _feature 06 designed (static-html-fallback, native), artifacts at `design/06-proposal-interactions.md` + `design/06-proposal-interactions-ref.html`_
 07-crm-pipeline — _feature 07 designed (static-html-fallback, native), artifacts at `design/07-crm-pipeline.md` + `design/07-crm-pipeline-ref.html`_

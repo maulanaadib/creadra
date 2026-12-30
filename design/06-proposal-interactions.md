@@ -7,45 +7,41 @@ quality bar: built-in + check-design-artifact.py
 
 | Screen | Breakpoints | File |
 | --- | --- | --- |
-| #3 Public interactions (scope simulator rows, sticky repricing bar, per-section comment threads) | desktop 1360×900, mobile 390×844 | `06-proposal-interactions-ref.html` (atas) |
-| #4 Approval modal (signer identity, T&C consent, approve + PDF actions, SHA-256 audit note) | desktop 1360×900, mobile 390×844 | `06-proposal-interactions-ref.html` (tengah) |
-| #3 approved-locked banner + #13 Privacy/Terms block | desktop 1360×900, mobile 390×844 | `06-proposal-interactions-ref.html` |
-| #9 Dashboard comments (unread badge, reply box, resolve action, resolved thread) | desktop 1360×900, mobile 390×844 | `06-proposal-interactions-ref.html` (bawah) |
+| #3 Simulator (ledger table with square checkboxes, ink sticky total bar) | desktop 1360×900, mobile 390×844 | `06-proposal-interactions-ref.html` §01 |
+| #3 Comments as correspondence (letter thread, agency reply indent rule) | desktop 1360×900, mobile 390×844 | same artifact §02 |
+| #4 Signature block (ruled signature line, signer fields, T&C consent, SHA-256 note) + approved stamp state | desktop 1360×900, mobile 390×844 | same artifact §03 |
+| #13 Privacy/terms small print + #9 dashboard comments | desktop 1360×900, mobile 390×844 | same artifact §/dash |
 
-artifactCount: 1 — artifactPaths: `design/06-proposal-interactions-ref.html` (native authoring). Screen #13 (legal) is drawn here per kickoff audit: privacy/terms copy block attached to the approval surface.
+
+artifactCount: 1 — artifactPaths: `design/06-proposal-interactions-ref.html`. Screen #13 legal block drawn here per kickoff audit (approval surface owns the legal links).
 
 ## Tokens used
 
-Same ratified set: `#ffffff`, `#171717`, `#f4f4f5`/`#71717a`, `#4f46e5` primary (checkbox accent, CTA, agency avatar), `#eef2ff` accent (badges/avatars), `#e4e4e7` border/input, `#16a34a` success (approved banner edge + Disetujui badge), `#d97706` warning (belum dibalas badge), `#dc2626` available for destructive validation; Inter + JetBrains Mono tabular for totals/range/hash; radii 6/8/12 modal + pill avatars. Zero off-token hexes.
+Simulator total bar is solid ink with paper text (statement foot, not a floating card); approval is a signature block with ruled line — no modal chrome; approved state is a green stamp word. Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#ece8e0`, rules `#e3e0d8`, stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
 
 ## Intentional cross-breakpoint differences
 
-- Desktop: simulator rows are full-width ledger cards with right-aligned mono amounts; sticky summary bar pins to viewport bottom with total left, actions right; comment threads max 880px column; approval modal centered 560px card.
-- ≤900px: dashboard shell sidebar collapses to horizontal strip; reply rows wrap (input flexes above buttons).
-- ≤390px: sticky bar buttons go full-width; nested agency replies lose left indent (margin-left 0) to preserve reading width; modal padding tightens; header meta stacks. No content dropped.
+- Desktop: simulator is a ledger table; sticky bar in-flow at section foot (build pins it sticky).
+- ≤900px: dashboard sidebar horizontal; signature fields stack.
+- ≤390px: sticky actions full-width, correspondence indent removed. No content dropped.
 
 ## Ready-made components
 
-shadcn/ui (token-styled): `checkbox`, `button`, `badge`, `input`, `dialog` (approval modal), `card`, `separator`, `alert` (approved banner).
-
-Magic UI (verbatim installation for `/selcy-implement`):
-
-- NumberTicker (sticky simulator total count-up on toggle): `npx shadcn@latest add "https://magicui.design/r/number-ticker"`
-- AnimatedList (comment thread messages): `npx shadcn@latest add "https://magicui.design/r/animated-list"`
+shadcn/ui: `checkbox`, `table`, `input`, `dialog`→signature block pattern, `button`. Magic UI: `npx shadcn@latest add "https://magicui.design/r/number-ticker"`, `npx shadcn@latest add "https://magicui.design/r/animated-list"`.
 
 ## References used
 
-- **design-inspiration interactive-document pattern** (configurator rows feeding a persistent summary) — verified in markup: `.feat` rows with checkbox + Inter-600 name + mono amount, `.feat.off` muted treatment for unselected optional module, `.sticky` summary bar (total `Rp 370.185.000`, range, weeks, milestones) pinned bottom.
-- **magicui `animated-list`** for threaded comments (`.msg` / `.msg.reply` agency-indent pattern) and `number-ticker` for the simulator total.
+- **Signed-document pattern**: signature line + printed name fields + stamp — verified: `.sigline` ruled line with caption, `.sigf` underline fields, `.stamp.green` Disetujui.
+- **Correspondence pattern** for comments: `.letter` blocks with From/date lines and ink reply rule — deliberately not chat bubbles.
 
 ## Undrawn states
 
-Left to `context/ui-context.md`: simulator saving busy state (button disabled "Menyimpan…"); comment submit validation error (inline, `aria-describedby`); approval conflict state if already approved on submit (409 → show locked banner); empty comments state per section ("Belum ada komentar — mulai diskusi di bagian ini"); resolve-confirm microcopy. PDF output itself is a document render (feature spec), not a screen.
+Simulator saving busy state, comment validation inline error, approve-conflict (409 → locked stamp) state, per-section empty comments state. PDF document itself is rendered output (06 spec), not a screen.
 
 ## Artifact locations
 
-- projectId: `creadra` (existing Open Design project; this feature intentionally not generated there — native backend)
-- Physical artifact: `design/06-proposal-interactions-ref.html` (in-place, authored directly in repo)
+- projectId: `creadra` (existing Open Design project unused for this pass — native backend per engineer decision 2026-12-30)
+- Physical artifact: `design/06-proposal-interactions-ref.html` (in-place, authored natively in repo)
 - Linked contract: `design/06-proposal-interactions-ref.html`
 - Screenshots: `design/06-proposal-interactions.png` (1360×900), `design/06-proposal-interactions-mobile.png` (390×844)
 - Ephemeral previewUrl: none (local file)

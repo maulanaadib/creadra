@@ -4,166 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Creadra — 06 · Interaksi Proposal</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23191817'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--background:#ffffff;--foreground:#171717;--card:#ffffff;--muted:#f4f4f5;--muted-foreground:#71717a;--primary:#4f46e5;--primary-foreground:#ffffff;--accent:#eef2ff;--border:#e4e4e7;--input:#e4e4e7;--destructive:#dc2626;--success:#16a34a;--warning:#d97706;--ring:#4f46e5;--r-button:6px;--r-card:8px;--r-modal:12px;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+:root{--background:#fdfcfa;--foreground:#191817;--card:#ffffff;--muted:#f3f1ec;--muted-foreground:#6f6a61;--primary:#191817;--primary-foreground:#ffffff;--accent:#ece8e0;--border:#e3e0d8;--input:#e3e0d8;--destructive:#c0271b;--success:#19663f;--warning:#a85b12;--ring:#191817;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
-body{background:var(--background);color:var(--foreground);font-family:var(--font-ui);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-ui);font-size:16px;line-height:1.65}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
 button,input,textarea{font:inherit;color:inherit}
 .mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.screen-tag{display:block;font-size:12px;font-weight:600;color:var(--muted-foreground);letter-spacing:.04em;margin:0 auto 10px;text-align:center}
-.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:6px;font-size:12px;font-weight:600;background:var(--accent);color:var(--primary);white-space:nowrap}
-.badge.mut{background:var(--muted);color:var(--muted-foreground)}
-.badge.ok{background:var(--muted);color:var(--success)}
-.badge.warn{background:var(--muted);color:var(--warning)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 20px;border-radius:var(--r-button);border:1px solid transparent;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
-.btn-pri{background:var(--primary);color:var(--primary-foreground)}
-.btn-line{background:var(--card);border-color:var(--border);color:var(--foreground)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.wrap{max-width:880px;margin:0 auto;padding:28px 24px 30px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1px solid var(--border);padding-bottom:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px}
-.mark{width:34px;height:34px;border-radius:8px;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center}
-.brand small{display:block;font-weight:500;color:var(--muted-foreground);font-size:12px}
-.meta{text-align:right;font-size:13px;color:var(--muted-foreground)}
-h1{font-size:28px;letter-spacing:-.02em;line-height:1.2;margin:24px 0 6px}
-.sub{color:var(--muted-foreground);font-size:15px}
-section.blk{margin-top:28px}section.blk>h2{font-size:19px;margin-bottom:6px}
-.blk .lead{color:var(--muted-foreground);font-size:14px;margin-bottom:12px}
-.card{border:1px solid var(--border);border-radius:var(--r-card);padding:18px 20px;background:var(--card)}
-.feat{border:1px solid var(--border);border-radius:var(--r-card);margin-bottom:10px}
-.feat .fr{display:flex;gap:12px;align-items:flex-start;padding:14px 16px}
-.feat input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--primary);flex:none}
-.feat .fn{font-weight:600}
-.feat .fd{color:var(--muted-foreground);font-size:14px;margin-top:2px}
-.feat .amt{margin-left:auto;text-align:right;white-space:nowrap}
-.feat .amt .mono{font-weight:600}
-.feat.off{background:var(--muted)}
-.feat.off .fn,.feat.off .fd{color:var(--muted-foreground)}
-.locknote{font-size:12px;color:var(--muted-foreground)}
-.sticky{position:sticky;bottom:0;background:var(--card);border:1px solid var(--border);border-radius:var(--r-card);padding:14px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 -4px 18px rgba(23,23,23,.07);margin-top:14px}
-.sticky .tot{font-size:20px;font-weight:700}
-.sticky .rng{font-size:13px;color:var(--muted-foreground)}
-.sticky .sp{flex:1}
-.thread{border:1px solid var(--border);border-radius:var(--r-card);padding:16px 18px;margin-bottom:12px}
-.msg{display:flex;gap:12px;padding:10px 0}
-.msg+.msg{border-top:1px solid var(--border)}
-.ava{width:34px;height:34px;border-radius:9999px;background:var(--accent);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
-.ava.ag{background:var(--primary);color:var(--primary-foreground)}
-.msg .who{font-weight:600;font-size:14px}
-.msg .when{color:var(--muted-foreground);font-size:12px;margin-left:8px;font-weight:400}
-.msg .body{font-size:15px;margin-top:2px}
-.msg.reply{margin-left:44px}
-.reply-box{display:flex;gap:10px;margin-top:12px}
-.reply-box input{flex:1;border:1px solid var(--input);border-radius:var(--r-button);padding:10px 12px;font-size:15px;min-width:0}
-.sec-tag{font-size:12px;font-weight:600;color:var(--muted-foreground)}
-.modal{border:1px solid var(--border);border-radius:var(--r-modal);padding:26px;background:var(--card);box-shadow:0 12px 40px rgba(23,23,23,.10);max-width:560px;margin:0 auto}
-.modal h2{font-size:21px;margin-bottom:6px}
-.modal .sub{margin-bottom:18px}
-.fld{margin-bottom:14px}
-.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.fld input{width:100%;border:1px solid var(--input);border-radius:var(--r-button);padding:10px 12px;font-size:15px}
-.checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:16px 0}
-.checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--primary);flex:none}
-.modal .acts{display:flex;gap:12px;flex-wrap:wrap}
-.hashline{font-size:13px;color:var(--muted-foreground);margin-top:14px;word-break:break-all}
-.banner-ok{border:1px solid var(--border);border-left:4px solid var(--success);border-radius:var(--r-card);padding:14px 18px;background:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:3px;border:1px solid var(--primary);background:var(--primary);color:var(--primary-foreground);font-size:15px;font-weight:600;cursor:pointer}
+.btn-line{background:transparent;color:var(--foreground);border-color:var(--foreground)}
+.btn-sm{min-height:38px;padding:0 15px;font-size:14px}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--foreground);padding:1px 7px;border-radius:2px;white-space:nowrap}
+.tag.mut{border-color:var(--border);color:var(--muted-foreground)}
+.stamp{display:inline-block;border:2px solid var(--destructive);color:var(--destructive);font-weight:700;font-size:13px;letter-spacing:.14em;padding:3px 12px;transform:rotate(-2deg);border-radius:2px}
+.stamp.green{border-color:var(--success);color:var(--success)}
+.sheet{max-width:920px;margin:26px auto 0;padding:34px 30px 30px;background:var(--card);border:1px solid var(--border)}
+.doc-meta{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;border-bottom:3px double var(--foreground);padding-bottom:18px}
+.doc-meta .brand{font-family:var(--font-display);font-size:23px;font-weight:700}
+.doc-meta .brand small{display:block;font-family:var(--font-ui);font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.meta-table{font-size:13px}
+.meta-table div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+.meta-table div:last-child{border-bottom:none}
+.meta-table .k{color:var(--muted-foreground)}
+h1.title{font-family:var(--font-display);font-size:31px;line-height:1.2;margin:26px 0 6px}
+.forband{color:var(--muted-foreground);font-size:15px;border-bottom:1px solid var(--border);padding-bottom:18px}
+.sec{display:grid;grid-template-columns:64px 1fr;gap:18px;border-top:1px solid var(--border);padding:24px 0 6px;margin-top:24px}
+.sec .no{font-family:var(--font-display);font-size:42px;line-height:1;color:var(--muted-foreground)}
+.sec h2{font-family:var(--font-display);font-size:22px;margin-bottom:6px}
+.sec .lead{color:var(--muted-foreground);font-size:14px;margin-bottom:16px;max-width:640px}
+table.sim{width:100%;border-collapse:collapse;font-size:15px}
+table.sim th{text-align:left;font-size:13px;font-weight:600;color:var(--muted-foreground);padding:10px 12px;border-bottom:2px solid var(--foreground)}
+table.sim td{padding:13px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+table.sim td.r,table.sim th.r{text-align:right;white-space:nowrap}
+table.sim input[type=checkbox]{width:19px;height:19px;accent-color:var(--foreground);margin-top:2px}
+table.sim tr.off td{color:var(--muted-foreground);background:var(--muted)}
+table.sim .fn{font-weight:600}
+table.sim .fd{color:var(--muted-foreground);font-size:13px;margin-top:2px}
+.stickybar{background:var(--foreground);color:var(--background);padding:16px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.stickybar .tot{font-family:var(--font-mono);font-size:21px;font-weight:600}
+.stickybar .rng{font-size:13px;color:var(--accent)}
+.stickybar .sp{flex:1}
+.stickybar .btn{background:var(--background);color:var(--foreground);border-color:var(--background)}
+.letter{border-top:1px solid var(--border);padding:16px 0}
+.letter .sect{font-size:12px;font-weight:700;color:var(--muted-foreground)}
+.letter .from{display:flex;gap:10px;align-items:baseline;margin-top:8px;font-size:14px}
+.letter .from b{font-size:15px}
+.letter .when{color:var(--muted-foreground);font-size:12px}
+.letter .body{margin-top:4px;max-width:640px}
+.letter.reply{margin-left:36px;border-left:2px solid var(--foreground);padding-left:18px}
+.reply-box{display:flex;gap:10px;margin-top:14px}
+.reply-box input{flex:1;border:none;border-bottom:1px solid var(--muted-foreground);background:transparent;padding:9px 2px;font-size:15px;min-width:0}
+.reply-box input:focus{outline:none;border-bottom-color:var(--foreground)}
+.sigblock{border:1px solid var(--border);background:var(--card);padding:24px 26px;max-width:660px}
+.sigblock h3{font-family:var(--font-display);font-size:20px;margin-bottom:6px}
+.sigblock .sub{font-size:14px;color:var(--muted-foreground);margin-bottom:20px}
+.sigfields{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px}
+.sigf label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.sigf input{width:100%;border:none;border-bottom:1px solid var(--muted-foreground);background:transparent;padding:8px 2px;font-size:15px}
+.sigf input:focus{outline:none;border-bottom-color:var(--foreground)}
+.sigline{border-bottom:2px solid var(--foreground);height:52px;margin-top:22px;position:relative}
+.sigline span{position:absolute;right:0;bottom:-22px;font-size:12px;color:var(--muted-foreground)}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:26px 0 18px}
+.checkline input{width:18px;height:18px;margin-top:2px;accent-color:var(--foreground);flex:none}
+.hashline{font-size:12px;color:var(--muted-foreground);margin-top:16px;word-break:break-all}
+.locked{border-top:3px double var(--success);padding-top:16px;margin-top:20px;font-size:15px}
 .legal{font-size:14px;color:var(--muted-foreground)}
-.legal h2{color:var(--foreground);font-size:19px;margin-bottom:8px}
-.legal p{margin-bottom:10px}
-.dash{max-width:1240px;margin:0 auto;padding:28px 24px 48px;border-top:8px solid var(--muted)}
-.shell{display:grid;grid-template-columns:230px 1fr;border:1px solid var(--border);border-radius:var(--r-card);overflow:hidden}
-.side{background:var(--muted);padding:18px 14px;font-size:14px}
-.side .it{padding:8px 10px;border-radius:6px;color:var(--muted-foreground);font-weight:500}
-.side .it.on{background:var(--card);color:var(--foreground);font-weight:600}
-.main{padding:24px 26px}
-.main h2{font-size:20px}
+.legal h2{font-family:var(--font-display);color:var(--foreground);font-size:20px;margin-bottom:10px}
+.legal p{margin-bottom:10px;max-width:680px}
+.dash{border-top:8px solid var(--foreground);margin-top:36px}
+.shell{display:grid;grid-template-columns:238px 1fr;max-width:1240px;margin:0 auto}
+.side{background:var(--foreground);color:var(--background);padding:24px 20px}
+.side .ws{font-family:var(--font-display);font-size:19px;font-weight:700}
+.side nav{margin-top:26px}
+.side nav a{display:block;color:var(--accent);text-decoration:none;font-size:15px;padding:9px 10px 9px 14px;border-left:3px solid transparent}
+.side nav a.on{color:#ffffff;border-left-color:var(--destructive);font-weight:600}
+.main{padding:26px 30px 40px;min-width:0}
+.main h2{font-family:var(--font-display);font-size:24px}
 .main .sub2{color:var(--muted-foreground);font-size:14px;margin:4px 0 18px}
-@media (max-width:900px){.shell{grid-template-columns:1fr}.side{display:flex;gap:6px;overflow-x:auto}}
-@media (max-width:480px){h1{font-size:23px}.head{flex-direction:column}.meta{text-align:left}.sticky .btn{flex:1}.msg.reply{margin-left:0}.feat .amt{font-size:14px}}
+.unread{color:var(--destructive);font-weight:700;font-size:13px}
+@media (max-width:900px){.shell{grid-template-columns:1fr}.side nav{display:flex;flex-wrap:wrap}.side nav a{border-left:none;border-bottom:3px solid transparent}.side nav a.on{border-bottom-color:var(--destructive)}.sigfields{grid-template-columns:1fr}}
+@media (max-width:560px){.sheet{margin:12px 10px 0;padding:24px 18px}h1.title{font-size:25px}.doc-meta{grid-template-columns:1fr}.sec{grid-template-columns:42px 1fr}.sec .no{font-size:30px}.letter.reply{margin-left:0}.stickybar .btn{flex:1}.main{padding:22px 16px 36px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<p class="screen-tag">LAYAR PUBLIK · /p/[token] — SIMULATOR, KOMENTAR, PERSETUJUAN</p>
-<div class="head">
-  <div class="brand"><span class="mark">C</span><span>Creadib<small>Interactive scope &amp; proposal</small></span></div>
-  <div class="meta"><span class="mono">CRD-2026-014</span><br>Berlaku s.d. 28 Jan 2027<br><span class="badge">Terbit</span></div>
-</div>
-<h1>Platform Reservasi &amp; Rekam Medis Ringan untuk Klinik</h1>
-<p class="sub">Untuk PT Sehat Digital Nusantara · v2 terbit 30 Des 2026</p>
+<div class="sheet">
+  <div class="doc-meta">
+    <div class="brand">Creadib<small>Interactive Scope &amp; Proposal Builder</small></div>
+    <div class="meta-table">
+      <div><span class="k">Nomor</span><span class="mono">CRD-2026-014</span></div>
+      <div><span class="k">Versi</span><span>v2 · 30 Des 2026</span></div>
+      <div><span class="k">Status</span><span><span class="stamp">Terbit</span></span></div>
+    </div>
+  </div>
+  <h1 class="title">Platform Reservasi &amp; Rekam Medis Ringan untuk Klinik</h1>
+  <p class="forband">Untuk PT Sehat Digital Nusantara</p>
 
-<section class="blk"><h2>Atur ruang lingkup</h2>
-<p class="lead">Centang modul opsional untuk melihat estimasi berubah secara real-time. Perubahan baru berlaku setelah tim Creadib menerbitkan versi revisi — tidak ada biaya tersembunyi di tombol ini.</p>
-<div class="feat"><div class="fr"><input type="checkbox" checked disabled aria-label="Wajib"><div><div class="fn">Autentikasi &amp; RBAC</div><div class="fd">Wajib untuk semua peran. 26,5 hari.</div></div><div class="amt"><span class="mono">Rp 96.250.000</span><br><span class="locknote">Wajib · tidak dapat diubah</span></div></div></div>
-<div class="feat"><div class="fr"><input type="checkbox" checked aria-label="Notifikasi WhatsApp"><div><div class="fn">Notifikasi WhatsApp <span class="badge mut">Opsional</span></div><div class="fd">Pengingat reservasi H-1 dan perubahan jadwal. 6,0 hari.</div></div><div class="amt"><span class="mono">Rp 18.000.000</span><br><span class="locknote">Fase 2</span></div></div></div>
-<div class="feat off"><div class="fr"><input type="checkbox" aria-label="Aplikasi mobile pasien"><div><div class="fn">Aplikasi Mobile Pasien <span class="badge mut">Opsional</span></div><div class="fd">Android &amp; iOS untuk reservasi mandiri. 22,0 hari.</div></div><div class="amt"><span class="mono">Rp 74.000.000</span><br><span class="locknote">belum dipilih</span></div></div></div>
-<div class="sticky">
-  <div><div class="tot mono">Rp 370.185.000</div><div class="rng">Rentang <span class="mono">Rp 333,5 jt – Rp 406,9 jt</span> · ±<span class="mono">14 minggu</span> · termin 40/40/20</div></div>
-  <div class="sp"></div>
-  <button class="btn btn-line" type="button">Simpan Penyesuaian</button>
-</div>
-</section>
+  <section class="sec"><div class="no">01</div><div>
+    <h2>Atur ruang lingkup</h2>
+    <p class="lead">Centang modul opsional untuk melihat estimasi berubah. Perubahan berlaku setelah Creadib menerbitkan versi revisi — tidak ada biaya tersembunyi di tombol simpan.</p>
+    <table class="sim">
+      <thead><tr><th style="width:44px"><span class="sr" style="font-size:12px">Pilih</span></th><th>Modul</th><th class="r">Biaya</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" checked disabled aria-label="Wajib"></td><td><span class="fn">Autentikasi &amp; RBAC</span><div class="fd">Wajib untuk semua peran · 26,5 hari · tidak dapat diubah</div></td><td class="r mono">Rp 96.250.000</td></tr>
+        <tr><td><input type="checkbox" checked aria-label="Notifikasi WhatsApp"></td><td><span class="fn">Notifikasi WhatsApp</span> <span class="tag mut">Opsional · Fase 2</span><div class="fd">Pengingat reservasi H-1 dan perubahan jadwal · 6,0 hari</div></td><td class="r mono">Rp 18.000.000</td></tr>
+        <tr class="off"><td><input type="checkbox" aria-label="Aplikasi mobile pasien"></td><td><span class="fn">Aplikasi Mobile Pasien</span> <span class="tag mut">Opsional</span><div class="fd">Android &amp; iOS untuk reservasi mandiri · 22,0 hari · belum dipilih</div></td><td class="r mono">Rp 74.000.000</td></tr>
+      </tbody>
+    </table>
+    <div class="stickybar">
+      <div><div class="tot">Rp 370.185.000</div><div class="rng">Rentang Rp 333,5 jt – Rp 406,9 jt · ±14 minggu · termin 40/40/20</div></div>
+      <div class="sp"></div>
+      <button class="btn btn-sm" type="button">Simpan Penyesuaian</button>
+    </div>
+  </div></section>
 
-<section class="blk"><h2>Komentar per bagian</h2>
-<p class="lead">Diskusi terstruktur per bagian proposal — balasan tim tercatat di aktivitas lead Anda.</p>
-<div class="thread">
-<p class="sec-tag">BAGIAN: DAFTAR FITUR</p>
-<div class="msg"><div class="ava">RP</div><div><span class="who">Rani Prasetyo</span><span class="when">PT Sehat Digital · 30 Des, 09.12</span><p class="body">Bisakah antrean hari-H mendukung dua dokter praktik bersamaan tanpa nomor urut bentrok?</p></div></div>
-<div class="msg reply"><div class="ava ag">CB</div><div><span class="who">Creadib — Nadia</span><span class="when">Tim Creadib · 30 Des, 10.03</span><p class="body">Bisa. Antrean dipisah per dokter dan digabung di layar resepsionis. Sudah kami tandai sebagai asumsi versi v3 tanpa biaya tambahan.</p></div></div>
-<div class="reply-box"><input type="text" placeholder="Balas komentar ini…" aria-label="Balas komentar"><button class="btn btn-pri" type="button">Kirim Balasan</button></div>
-</div>
-<div class="thread">
-<p class="sec-tag">BAGIAN: INVESTASI</p>
-<div class="msg"><div class="ava">RP</div><div><span class="who">Rani Prasetyo</span><span class="when">30 Des, 09.20</span><p class="body">Uang muka 40% di awal terasa berat. Bisakah 30% dengan termin kedua tetap 40%?</p></div></div>
-</div>
-</section>
+  <section class="sec"><div class="no">02</div><div>
+    <h2>Korespondensi</h2>
+    <p class="lead">Diskusi tertulis per bagian proposal. Balasan tim tercatat pada aktivitas lead.</p>
+    <div class="letter">
+      <p class="sect">BAGIAN DAFTAR FITUR</p>
+      <div class="from"><b>Rani Prasetyo</b><span class="when">PT Sehat Digital · 30 Des, 09.12</span></div>
+      <p class="body">Bisakah antrean hari-H mendukung dua dokter praktik bersamaan tanpa nomor urut bentrok?</p>
+      <div class="letter reply" style="border-top:none;padding-top:12px">
+        <div class="from"><b>Creadib — Nadia</b><span class="when">30 Des, 10.03</span></div>
+        <p class="body">Bisa. Antrean dipisah per dokter dan digabung di layar resepsionis. Sudah kami tandai sebagai asumsi versi v3 tanpa biaya tambahan.</p>
+      </div>
+      <div class="reply-box"><input type="text" placeholder="Tulis balasan…" aria-label="Balas komentar"><button class="btn btn-sm" type="button">Kirim</button></div>
+    </div>
+    <div class="letter">
+      <p class="sect">BAGIAN INVESTASI</p>
+      <div class="from"><b>Rani Prasetyo</b><span class="when">30 Des, 09.20</span></div>
+      <p class="body">Uang muka 40% di awal terasa berat. Bisakah 30% dengan termin kedua tetap 40%?</p>
+    </div>
+  </div></section>
 
-<section class="blk"><h2>Setujui proposal</h2>
-<p class="lead">Persetujuan mengunci versi ini (snapshot + sidik jari SHA-256) dan mengubah status lead menjadi Won.</p>
-<div class="modal">
-<h2>Persetujuan Digital</h2>
-<p class="sub">Proposal <span class="mono">CRD-2026-014 v2</span> · total <span class="mono">Rp 370.185.000</span></p>
-<div class="fld"><label for="sgn">Nama penanda tangan</label><input id="sgn" type="text" value="Rani Prasetyo"></div>
-<div class="fld"><label for="role">Jabatan</label><input id="role" type="text" value="Direktur Operasional"></div>
-<div class="fld"><label for="co">Nama perusahaan</label><input id="co" type="text" value="PT Sehat Digital Nusantara"></div>
-<label class="checkline"><input type="checkbox" checked><span>Saya menyetujui isi proposal dan <a href="#legal">Syarat &amp; Ketentuan</a> Creadib untuk pekerjaan ini.</span></label>
-<div class="acts"><button class="btn btn-pri" type="button">Setujui Proposal</button><button class="btn btn-line" type="button">Unduh PDF</button></div>
-<p class="hashline">Setelah disetujui, sistem menyimpan sidik jari snapshot: <span class="mono">sha256:9f2c…a41d</span> · waktu UTC · alamat IP &amp; peramban penanda tangan (audit).</p>
-</div>
-</section>
+  <section class="sec"><div class="no">03</div><div>
+    <h2>Persetujuan</h2>
+    <p class="lead">Persetujuan mengunci versi ini — snapshot disimpan dengan sidik jari SHA-256 dan status lead berubah menjadi Won.</p>
+    <div class="sigblock">
+      <h3>Blok tanda tangan</h3>
+      <p class="sub">Proposal <span class="mono">CRD-2026-014 v2</span> · total <span class="mono">Rp 370.185.000</span></p>
+      <div class="sigfields">
+        <div class="sigf"><label for="sgn">Nama penanda tangan</label><input id="sgn" type="text" value="Rani Prasetyo"></div>
+        <div class="sigf"><label for="role">Jabatan</label><input id="role" type="text" value="Direktur Operasional"></div>
+        <div class="sigf"><label for="co">Nama perusahaan</label><input id="co" type="text" value="PT Sehat Digital Nusantara"></div>
+        <div class="sigf"><label for="dt">Tanggal</label><input id="dt" type="text" value="30 Desember 2026"></div>
+      </div>
+      <div class="sigline"><span>tanda tangan</span></div>
+      <label class="checkline"><input type="checkbox" checked><span>Saya menyetujui isi proposal dan <a href="#legal" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Syarat &amp; Ketentuan</a> Creadib untuk pekerjaan ini.</span></label>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="btn" type="button">Setujui Proposal</button>
+        <button class="btn btn-line" type="button">Unduh PDF</button>
+      </div>
+      <p class="hashline">Sidik jari snapshot setelah persetujuan: <span class="mono">sha256:9f2c…a41d</span> · waktu UTC · IP &amp; peramban penanda tangan (audit).</p>
+    </div>
+    <div class="locked">
+      <span class="stamp green">Disetujui</span>
+      <p style="margin-top:12px">Contoh tampilan proposal yang sudah disetujui: simulator, komentar, dan formulir di atas <strong>nonaktif</strong>. Penanda tangan: Rani Prasetyo · 30 Des 2026.</p>
+    </div>
+  </div></section>
 
-<section class="blk"><div class="banner-ok"><strong>Contoh status terdisposisi:</strong> proposal berstatus <span class="badge ok">Disetujui</span> terkunci — simulator, komentar, dan tombol persetujuan nonaktif. Penanda tangan: Rani Prasetyo, 30 Des 2026.</div></section>
-
-<section class="blk legal" id="legal"><h2>Privasi &amp; Syarat</h2>
-<p>Data yang Anda isi di alur discovery hanya dipakai untuk menyusun proposal ini dan dihubungi oleh tim Creadib. Kami tidak menjual data ke pihak ketiga; webhook keluar hanya ke endpoint yang dikonfigurasi workspace Creadib.</p>
-<p>Syarat berlaku: estimasi rentang mengikuti rate card terbit; harga final dikunci pada persetujuan versi aktif; termin mengikuti tabel investasi. Selengkapnya di halaman ketentuan workspace.</p>
-</section>
+  <section class="sec legal" id="legal"><div class="no">§</div><div>
+    <h2>Privasi &amp; syarat ringkas</h2>
+    <p>Data pada alur discovery hanya dipakai untuk menyusun proposal ini dan dihubungi oleh tim Creadib. Data tidak dijual ke pihak ketiga; webhook keluar hanya ke endpoint yang dikonfigurasi workspace.</p>
+    <p>Estimasi mengikuti kartu tarif terbit; harga final dikunci pada persetujuan versi aktif; termin mengikuti tabel investasi pada proposal.</p>
+  </div></section>
 </div>
 
 <div class="dash">
-<p class="screen-tag">LAYAR DASBOR · /dashboard/proposals/[id]/comments — BALAS &amp; SELESAIKAN</p>
-<div class="shell">
-<div class="side"><div class="it">Leads</div><div class="it on">Proposal</div><div class="it">Katalog</div><div class="it">Pengaturan</div></div>
-<div class="main">
-<h2>Komentar — <span class="mono">CRD-2026-014</span> <span class="badge warn">2 belum dibalas</span></h2>
-<p class="sub2">PT Sehat Digital Nusantara · urut terbaru · selesai hanya oleh tim agency</p>
-<div class="thread">
-<p class="sec-tag">BAGIAN: INVESTASI · BELUM DIBALAS</p>
-<div class="msg"><div class="ava">RP</div><div><span class="who">Rani Prasetyo</span><span class="when">30 Des, 09.20</span><p class="body">Uang muka 40% di awal terasa berat. Bisakah 30% dengan termin kedua tetap 40%?</p></div></div>
-<div class="reply-box"><input type="text" placeholder="Tulis balasan untuk prospek…" aria-label="Balasan agency"><button class="btn btn-pri" type="button">Kirim Balasan</button><button class="btn btn-line" type="button">Tandai Selesai</button></div>
-</div>
-<div class="thread">
-<p class="sec-tag">BAGIAN: DAFTAR FITUR · SELESAI</p>
-<div class="msg"><div class="ava">RP</div><div><span class="who">Rani Prasetyo</span><span class="when">30 Des, 09.12</span><p class="body">Bisakah antrean hari-H mendukung dua dokter praktik bersamaan?</p></div></div>
-<div class="msg reply"><div class="ava ag">CB</div><div><span class="who">Creadib — Nadia</span><span class="when">30 Des, 10.03</span><p class="body">Bisa — antrean dipisah per dokter. Terkonfirmasi di v3.</p></div></div>
-</div>
-</div>
-</div>
+  <div class="shell">
+    <div class="side">
+      <div class="ws">Creadib</div>
+      <nav><a href="#">Leads</a><a href="#" class="on">Proposal</a><a href="#">Katalog</a><a href="#">Pengaturan</a></nav>
+    </div>
+    <div class="main">
+      <h2>Komentar — <span class="mono">CRD-2026-014</span></h2>
+      <p class="sub2">PT Sehat Digital Nusantara · <span class="unread">2 belum dibalas</span> · penyelesaian hanya oleh tim agency</p>
+      <div class="letter">
+        <p class="sect">BAGIAN INVESTASI · BELUM DIBALAS</p>
+        <div class="from"><b>Rani Prasetyo</b><span class="when">30 Des, 09.20</span></div>
+        <p class="body">Uang muka 40% di awal terasa berat. Bisakah 30% dengan termin kedua tetap 40%?</p>
+        <div class="reply-box"><input type="text" placeholder="Tulis balasan untuk prospek…" aria-label="Balasan agency"><button class="btn btn-sm" type="button">Kirim Balasan</button><button class="btn btn-line btn-sm" type="button">Tandai Selesai</button></div>
+      </div>
+      <div class="letter">
+        <p class="sect">BAGIAN DAFTAR FITUR · SELESAI</p>
+        <div class="from"><b>Rani Prasetyo</b><span class="when">30 Des, 09.12</span></div>
+        <p class="body">Bisakah antrean hari-H mendukung dua dokter praktik bersamaan?</p>
+        <div class="letter reply" style="border-top:none;padding-top:12px">
+          <div class="from"><b>Creadib — Nadia</b><span class="when">30 Des, 10.03</span></div>
+          <p class="body">Bisa — antrean dipisah per dokter. Terkonfirmasi di v3.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 </body>
 </html>

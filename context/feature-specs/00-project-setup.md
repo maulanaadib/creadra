@@ -29,7 +29,7 @@ Placeholder page only: centered "Creadra" wordmark + one line "Interactive AI Sc
 ## Implementation
 1. Confirm seed commit exists (`AGENTS.md`, `context/`, `docs/prd.md` in git HEAD); if missing, commit `chore: seed SELCy context bundle` first. Never run an initializer against the root with overwrite/force.
 2. Scaffold Next.js 16 + TS strict into `./.scaffold-tmp`, delete its nested `.git/`, copy app files into root merging `README.md`/`.gitignore`, never clobbering `AGENTS.md`, `context/`, `design/`, `docs/`, `.git/`. Delete `.scaffold-tmp`; verify protected paths intact.
-3. Remove framework boilerplate (sample pages/assets/demo styles). Wire Tailwind + shadcn/ui init, CSS variables from `ui-context.md` (light values, `--primary: #4f46e5`), Inter + JetBrains Mono via `next/font/google`.
+3. Remove framework boilerplate (sample pages/assets/demo styles). Wire Tailwind + shadcn/ui init, CSS variables from `ui-context.md` (light values, `--primary: #191817`), Inter + JetBrains Mono via `next/font/google`.
 4. Create PRD folder contract: `src/app/{(public),(dashboard),api}`, `src/core/{db,auth,ai,event-bus,storage,notifications,rate-limit,errors}`, `src/modules/{agency-config,discovery-intake,ai-scope-engine,proposal-studio,crm-pipeline}/{domain,application,infrastructure,presentation,index.ts}` (barrels only).
 5. Prisma datasource from `DATABASE_URL`; `src/core/db` singleton client + transaction helper. Ensure db `creadra` reachable; test DB `creadra_test` via `DATABASE_URL_TEST` (create-if-absent is an ops note in README dev section, not app code).
 6. `core/errors`: `AppError` hierarchy + envelope mapper per `error-handling.md`, with one unit test proving shape invariants.
