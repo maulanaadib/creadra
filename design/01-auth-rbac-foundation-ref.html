@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--background:#fdfcfa;--foreground:#191817;--card:#ffffff;--muted:#f3f1ec;--muted-foreground:#6f6a61;--primary:#191817;--primary-foreground:#ffffff;--accent:#ece8e0;--border:#e3e0d8;--input:#e3e0d8;--destructive:#c0271b;--success:#19663f;--warning:#a85b12;--ring:#191817;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+:root{--background:#fdfcfa;--foreground:#191817;--card:#ffffff;--muted:#f3f1ec;--muted-foreground:#6f6a61;--primary:#c8400a;--primary-foreground:#ffffff;--accent:#f7e8dd;--border:#e3e0d8;--input:#e3e0d8;--destructive:#c0271b;--success:#19663f;--warning:#a85b12;--ring:#191817;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:var(--background);color:var(--foreground);font-family:var(--font-ui);font-size:16px;line-height:1.6}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
@@ -65,6 +65,13 @@ form.login-form .note{font-size:13px;color:var(--muted-foreground);margin-bottom
 .prims{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;align-items:center}
 @media (max-width:900px){.login-grid{grid-template-columns:1fr;gap:30px}.shell{grid-template-columns:1fr}.side nav{display:flex;gap:4px;flex-wrap:wrap}.side nav a{border-left:none;border-bottom:3px solid transparent}.side nav a.on{border-bottom-color:var(--destructive)}.side .me{margin-top:18px}}
 @media (max-width:480px){.login-grid h1{font-size:30px}.doc-head{align-items:flex-start;flex-direction:column;gap:10px}.main{padding:22px 18px}}
+
+/* v3 studio editorial */
+.login-grid h1{font-size:46px}
+.login-grid h1 em{color:var(--primary);font-style:italic}
+.side nav a.on{border-left-color:var(--primary)}
+@media (max-width:480px){.login-grid h1{font-size:32px}}
+
 </style>
 </head>
 <body>
@@ -75,7 +82,7 @@ form.login-form .note{font-size:13px;color:var(--muted-foreground);margin-bottom
   </div>
   <div class="login-grid">
     <div>
-      <h1>Masuk ke ruang kerja agency.</h1>
+      <h1>Masuk ke ruang kerja <em>agency</em>.</h1>
       <p class="lede">Satu akun untuk meninjau scope AI, menerbitkan proposal, dan bekerja di pipeline leads — terpisah dari akses publik prospek yang memakai tautan token.</p>
       <ul class="facts">
         <li><span class="k">Peran</span><span class="mono">OWNER · ADMIN · SALES</span></li>

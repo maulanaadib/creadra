@@ -14,7 +14,7 @@ artifactCount: 1 — artifactPaths: `design/05-proposal-studio-core-ref.html`. S
 
 ## Tokens used
 
-Status is a rotated stamp word (Terbit) in stamp red; totals use double-rule ledger total; editor preview reuses same ledger table (one math, one look). Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#ece8e0`, rules `#e3e0d8`, stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
+Status is a signal tag word (Terbit) in stamp red; totals use double-rule ledger total; editor preview reuses same ledger table (one math, one look). Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30; studio-editorial v3 2027-01-01): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#f7e8dd`, rules `#e3e0d8`, signal orange `#c8400a` primary + stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
 
 ## Intentional cross-breakpoint differences
 

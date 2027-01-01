@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--background:#fdfcfa;--foreground:#191817;--card:#ffffff;--muted:#f3f1ec;--muted-foreground:#6f6a61;--primary:#191817;--primary-foreground:#ffffff;--accent:#ece8e0;--border:#e3e0d8;--input:#e3e0d8;--destructive:#c0271b;--success:#19663f;--warning:#a85b12;--ring:#191817;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+:root{--background:#fdfcfa;--foreground:#191817;--card:#ffffff;--muted:#f3f1ec;--muted-foreground:#6f6a61;--primary:#c8400a;--primary-foreground:#ffffff;--accent:#f7e8dd;--border:#e3e0d8;--input:#e3e0d8;--destructive:#c0271b;--success:#19663f;--warning:#a85b12;--ring:#191817;--font-ui:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;--font-display:Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{background:var(--background);color:var(--foreground);font-family:var(--font-ui);font-size:16px;line-height:1.6}
 h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
@@ -76,6 +76,14 @@ table.ledger td.r,table.ledger th.r{text-align:right}
 .det-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 @media (max-width:900px){.shell{grid-template-columns:1fr}.side nav{display:flex;flex-wrap:wrap}.side nav a{border-left:none;border-bottom:3px solid transparent}.side nav a.on{border-bottom-color:var(--destructive)}.side .me{margin-top:16px}.det-grid{grid-template-columns:1fr}}
 @media (max-width:480px){table.ledger{font-size:12px}table.ledger td,table.ledger th{padding:9px 7px}.main{padding:20px 16px 40px}.top h1{font-size:24px}.search{flex:1;min-width:0}.score-row{grid-template-columns:116px 1fr 64px}}
+
+/* v3 studio editorial */
+.top h1{font-size:36px}
+.col{border-top-color:var(--primary)}
+.seg span.on{background:var(--primary)}
+.side nav a.on{border-left-color:var(--primary)}
+table.ledger th{border-bottom-color:var(--primary)}
+
 </style>
 </head>
 <body>

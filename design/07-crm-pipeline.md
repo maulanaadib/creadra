@@ -15,7 +15,7 @@ artifactCount: 1 — artifactPaths: `design/07-crm-pipeline-ref.html`.
 
 ## Tokens used
 
-Score is a large Georgia numeral + temperature word (no pill badges); card left edge carries temperature color (red/amber/border/green); unread marker is a small red square. Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#ece8e0`, rules `#e3e0d8`, stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
+Score is a large Georgia numeral + temperature word (no pill badges); card left edge carries temperature color (red/amber/border/green); unread marker is a small red square. Ratified document identity (`context/ui-context.md`, redesigned 2026-12-30; studio-editorial v3 2027-01-01): paper `#fdfcfa`, sheet `#ffffff`, ink `#191817`, muted `#f3f1ec`/`#6f6a61`, accent `#f7e8dd`, rules `#e3e0d8`, signal orange `#c8400a` primary + stamp red `#c0271b`, success `#19663f`, warning `#a85b12`; Georgia serif display + Inter body + JetBrains Mono tabular figures; radii 2–4px (near-square), circles only for dots. Zero off-token hexes.
 
 ## Intentional cross-breakpoint differences
 

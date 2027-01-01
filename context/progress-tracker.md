@@ -30,10 +30,11 @@ Update this file whenever the current phase, active feature, or implementation s
 ## Open Questions
 - Seed admin credentials: engineer to set `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` in local `.env` before feature 09 seed runs (never committed). Specs read them from ENV and fail clearly when unset.
 - Real AI provider/key and real email via Resend/SMTP: install at deploy time (features 04/08 build mock+console adapters first).
-- Creadib brand primary color: seed placeholder `#191817`; replace via agency settings when brand hex is ready.
+- Creadib brand primary color: seed placeholder `#c8400a`; replace via agency settings when brand hex is ready.
 
 ## Architecture Decisions
-- Anti-slop redesign (2026-12-30, engineer-directed): all prototypes native static HTML, document identity (ink/paper/serif ledger, stamp red); default workspace primary `#191817` replaces indigo placeholder. First open-design pass superseded.
+- Studio-editorial v3 (2027-01-01, engineer-directed): v2 archival document look rejected as unfit for an agency product; current identity = ink bands + signal orange `#c8400a` + oversized serif editorial type, ledger money retained. Default workspace primary `#c8400a`.
+- Anti-slop redesign (2026-12-30, engineer-directed): all prototypes native static HTML, document identity (ink/paper/serif ledger, stamp red); default workspace primary initially `#191817`, superseded 2027-01-01 by signal orange `#c8400a` (studio-editorial v3). First open-design pass superseded.
 - Modular monolith, 5 bounded modules + `core/` (PRD §3); cross-module via `index.ts`/event-bus only.
 - Deterministic pricing only; LLM never computes totals. Money = `Int` minor units, percents in bps/`bufferPct` per field.
 - Dev DB is the engineer's self-hosted PostgreSQL (db `creadra`, tests `creadra_test`); no per-dev Docker database.

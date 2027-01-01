@@ -1,10 +1,10 @@
 # UI Context
 
 ## Theme
-Visual identity (engineer-directed redesign, 2026-12-30 — replaces the first pass rejected as generic "AI slop"): **official quotation document**. Surfaces read as a printed, ruled estimate from a serious engineering bureau — paper ground, ink text, hairline rules, numbered sections, ledger tables with double-rule totals, stamp-style status marks. Deliberately NOT a rounded SaaS card grid: no pill badges, no tracked-out ALL-CAPS eyebrows, no indigo/violet defaults, no shadows-as-decoration, no identical card-per-section rhythm. One bold gesture is the *priced line*: every money/man-day figure sits right-aligned in mono tabular type on a ruled ledger line under a numbered serif section heading.
+Visual identity (v3, engineer-directed 2027-01-01 — supersedes the v2 quotation-document pass, which the engineer judged too archival for an agency product; v1 generic-SaaS pass also superseded): **modern studio editorial**. The product is sold by a creative agency, so surfaces carry studio confidence — ink-black bands and sidebar, oversized serif/Inter display type with tight tracking, asymmetric grids, generous whitespace, and ONE signal accent (orange `#c8400a`) spent on primary actions, active markers, and key numerals. Still deliberately NOT generic SaaS: no indigo/violet, no gradients, no pill badges, no tracked-out ALL-CAPS eyebrows, no shadow-lifted card grids, near-square corners. Ruled ledger tables remain for money (defensibility is the product), but framed by editorial scale rather than legal-document styling: no stamp rotations, no double rules everywhere — status is a filled signal tag or a plain strong word.
 
 Light-first, dark-ready: v1 ships light; colors are CSS custom properties in `globals.css` mapped to Tailwind tokens via `@theme inline`. Components use tokens only: no hardcoded hex outside token definitions, no raw `zinc-*`/`slate-*` classes.
-`--primary` stays white-label seeded from `AgencyWorkspace.primaryColor` (default ink `#191817`, changeable in settings); `--primary-foreground` is picked by luminance for ≥4.5:1 contrast. The stamp red (`--destructive`) is reserved for status/stamps/errors — never primary actions.
+`--primary` stays white-label seeded from `AgencyWorkspace.primaryColor` (default signal orange `#c8400a`, changeable in settings); `--primary-foreground` is picked by luminance for ≥4.5:1 contrast. The stamp red (`--destructive`) is reserved for status/stamps/errors — never primary actions.
 
 | Role | CSS Variable | Default (light) |
 | --- | --- | --- |
@@ -12,8 +12,8 @@ Light-first, dark-ready: v1 ships light; colors are CSS custom properties in `gl
 | Ink foreground | `--foreground` | `#191817` |
 | Sheet/card | `--card` | `#ffffff` |
 | Muted wash | `--muted` / `--muted-foreground` | `#f3f1ec` / `#6f6a61` |
-| Primary (white-label, default ink) | `--primary` / `--primary-foreground` | `#191817` / `#ffffff` |
-| Accent wash | `--accent` | `#ece8e0` |
+| Primary (white-label, default signal orange) | `--primary` / `--primary-foreground` | `#c8400a` / `#ffffff` |
+| Accent wash | `--accent` | `#f7e8dd` |
 | Rules/borders | `--border` / `--input` | `#e3e0d8` |
 | Stamp red / destructive | `--destructive` | `#c0271b` |
 | Success / warning | `--success` / `--warning` | `#19663f` / `#a85b12` |
