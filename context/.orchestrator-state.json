@@ -17,13 +17,13 @@
     "00": {
       "slug": "project-setup",
       "spec": "context/feature-specs/00-project-setup.md",
-      "status": "pending",
+      "status": "in_progress",
       "needs_design": false,
       "has_design_artifacts": false,
       "design_approved": false,
       "design_approved_at": null,
       "design_session_id": null,
-      "session_id": null,
+      "session_id": "ses_d30978b67ffeCURcZrAQ2oWhli",
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": null,
@@ -181,5 +181,5 @@
     }
   },
   "created_at": "2026-12-29T08:58:12Z",
-  "updated_at": "2027-01-01T04:00:42Z"
+  "updated_at": "2027-01-01T04:01:04Z"
 }
