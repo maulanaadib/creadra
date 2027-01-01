@@ -32,107 +32,107 @@
     "01": {
       "slug": "auth-rbac-foundation",
       "spec": "context/feature-specs/01-auth-rbac-foundation.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "02": {
       "slug": "agency-config",
       "spec": "context/feature-specs/02-agency-config.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "03": {
       "slug": "discovery-intake",
       "spec": "context/feature-specs/03-discovery-intake.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "04": {
       "slug": "ai-scope-engine",
       "spec": "context/feature-specs/04-ai-scope-engine.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "05": {
       "slug": "proposal-studio-core",
       "spec": "context/feature-specs/05-proposal-studio-core.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "06": {
       "slug": "proposal-interactions",
       "spec": "context/feature-specs/06-proposal-interactions.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "07": {
       "slug": "crm-pipeline",
       "spec": "context/feature-specs/07-crm-pipeline.md",
-      "status": "awaiting_design_approval",
+      "status": "pending",
       "needs_design": true,
       "has_design_artifacts": true,
-      "design_approved": false,
-      "design_approved_at": null,
+      "design_approved": true,
+      "design_approved_at": "2027-01-01T04:00:42Z",
       "design_session_id": "ses_d3f2a8c6dffdaMI34ln6KwEQAf",
       "session_id": null,
       "review_session_id": null,
       "test_session_id": null,
       "block_reason": "selcy-designer provider HTTP 522 persisted: retry on engineer request died in 3s (hcnsec/glm-5.3 via omniroute/claude-g5.3). Artifacts 01-04 gate-pass uncommitted in working tree; 05-07 undone. Resolve: fix/switch designer model, ratify orchestrator-direct Open Design MCP run, ratify static-html-fallback, or retry when provider recovers. Session ses_d3efa2c47ffeL1vwPREK8Nwuv6 preserved.",
-      "note": null
+      "note": "Engineer approved studio-editorial v3 native prototypes 2027-01-01 (after v1 generic-SaaS and v2 archival passes rejected)"
     },
     "08": {
       "slug": "notifications",
@@ -181,5 +181,5 @@
     }
   },
   "created_at": "2026-12-29T08:58:12Z",
-  "updated_at": "2026-12-30T02:18:17Z"
+  "updated_at": "2027-01-01T04:00:42Z"
 }
